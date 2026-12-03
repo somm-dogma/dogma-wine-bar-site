@@ -112,21 +112,11 @@ export const menuSections: MenuSection[] = [
     intro: "Small plates made to share, built around what the wine wants.",
     groups: [
       {
-        title: "to start",
-        titlePt: "para picar algo",
         items: [
           {
             price: "6",
             name: "bread · olives · tomato pesto · virgin extra olive oil",
             desc: "pão · azeite virgem extra · pesto de tomate seco · azeitonas",
-          },
-          {
-            price: "7.5",
-            name: "padrón peppers · pimentos padrón",
-          },
-          {
-            price: "6",
-            name: "seasonal tomato salad with onion · salada de tomate da época",
           },
         ],
       },
@@ -161,13 +151,27 @@ export const menuSections: MenuSection[] = [
         items: [
           {
             price: "15",
-            name: "clams · white wine · olive oil · butter · garlic · parsley · lemon",
+            name: "Portuguese-style steamed clams",
             desc: "amêijoas à Bulhão Pato à nossa maneira",
+          },
+          {
+            price: "21",
+            name: "Dogma-style roasted cod loin w · white bean purée",
+            desc: "bacalhau à Dogma com purée de feijão branco e areia de azeitona preta",
+          },
+          {
+            price: "7",
+            name: "padrón peppers · pimentos padrón",
           },
           {
             price: "9",
             name: "oxtail croquettes · Dijon mustard [ 2 pieces ]",
             desc: "croquetes de rabo de boi com mostarda de Dijon [ 2 uni ]",
+          },
+          {
+            price: "7",
+            name: "crispy salt cod fritters w · tartar sauce [ 4 pieces ]",
+            desc: "bolinhos de bacalhau Lugrade com molho tártaro [ 4 uni ]",
           },
           {
             price: "18",
@@ -194,16 +198,6 @@ export const menuSections: MenuSection[] = [
             price: "21",
             name: "mixed board · 2 cheese & 2 charcuterie",
             desc: "tábua mista",
-          },
-        ],
-      },
-      {
-        title: "sweet chapter",
-        titlePt: "doce",
-        items: [
-          {
-            price: "4.5",
-            name: "chocolate mousse · mousse de chocolate",
           },
         ],
       },
@@ -307,10 +301,10 @@ export const menuSections: MenuSection[] = [
             meta: "2016 · ARENAE",
           },
           {
-            price: "31",
+            price: "14",
             name: "Dão",
-            desc: "Blend",
-            meta: "2019 · Quinta da Pellada ALTO",
+            desc: "Touriga Nacional",
+            meta: "2019 · M.O.B.",
           },
           {
             price: "11",
