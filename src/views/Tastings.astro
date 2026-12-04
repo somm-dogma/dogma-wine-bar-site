@@ -18,7 +18,7 @@ const selectRows = tastings.map((t) => ({
   name: localizeTasting(t, lang).name,
   price: Number(t.price.replace(/[^0-9]/g, "")),
   min: 1,
-  max: t.maxGuests ?? 11,
+  max: t.maxGuests ?? 18,
   fixed: t.fixedTime ?? "",
   upgrade: t.upgradePrice ?? 0,
 }));

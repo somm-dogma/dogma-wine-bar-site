@@ -35,8 +35,8 @@ export interface Tasting {
   /** Optional per-person add-on (EUR). Must match `upgrade` in netlify/lib/tastings.mjs. */
   upgradePrice?: number;
   /** Largest party bookable online. Must match `maxPeople` in netlify/lib/tastings.mjs.
-   *  Absent = 11: resOS table combinations jump from 11 seats to the whole room
-   *  (16–18), so 12–15 never fit; larger groups are sent to Contacts. */
+   *  Absent = 18: resOS's online maximum (whole room); its table combinations
+   *  cover every size from 1 to 18. Larger groups are sent to Contacts. */
   maxGuests?: number;
   image: ImageMetadata;
   alt: string;
