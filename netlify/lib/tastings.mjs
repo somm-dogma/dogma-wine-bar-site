@@ -13,7 +13,9 @@ export const TASTINGS = {
     labelPt: "Vinho Verde, Além das Expectativas",
     pricePerPerson: 36, // EUR
     minPeople: 1,
-    maxPeople: 12,
+    // resOS seats at most 9 in one booking at 16:30 (measured 2026-12-04);
+    // bigger groups are sent to the contact page instead of a false "fully booked".
+    maxPeople: 9,
     durationMin: 90,
     // Group session: one fixed start time per day. Any other time is refused.
     fixedTime: "16:30",
@@ -23,7 +25,7 @@ export const TASTINGS = {
     labelPt: "A Mesa do Colecionador",
     pricePerPerson: 90,
     minPeople: 1,
-    maxPeople: 12,
+    maxPeople: 11, // resOS never accepts 12 in one booking (measured 2026-12-04)
     durationMin: 90,
     // Group session: one fixed start time per day.
     fixedTime: "19:00",
@@ -35,7 +37,7 @@ export const TASTINGS = {
     labelPt: "Ícones de Portugal",
     pricePerPerson: 180,
     minPeople: 1,
-    maxPeople: 12,
+    maxPeople: 11, // resOS never accepts 12 in one booking (measured 2026-12-04)
     durationMin: 120,
   },
   "port-intro": {
@@ -43,7 +45,7 @@ export const TASTINGS = {
     labelPt: "Introdução ao Vinho do Porto",
     pricePerPerson: 45,
     minPeople: 1,
-    maxPeople: 12,
+    maxPeople: 11, // resOS never accepts 12 in one booking (measured 2026-12-04)
     durationMin: 90,
   },
   "port-top": {
@@ -51,7 +53,7 @@ export const TASTINGS = {
     labelPt: "Seleção TOP de Vinho do Porto",
     pricePerPerson: 72,
     minPeople: 1,
-    maxPeople: 12,
+    maxPeople: 11, // resOS never accepts 12 in one booking (measured 2026-12-04)
     durationMin: 120,
   },
   "dreamy-ports": {
@@ -59,7 +61,7 @@ export const TASTINGS = {
     labelPt: "Portos Divinos",
     pricePerPerson: 210,
     minPeople: 1,
-    maxPeople: 12,
+    maxPeople: 11, // resOS never accepts 12 in one booking (measured 2026-12-04)
     durationMin: 150,
   },
 };

@@ -18,7 +18,7 @@ const selectRows = tastings.map((t) => ({
   name: localizeTasting(t, lang).name,
   price: Number(t.price.replace(/[^0-9]/g, "")),
   min: 1,
-  max: 12,
+  max: t.maxGuests ?? 11,
   fixed: t.fixedTime ?? "",
   upgrade: t.upgradePrice ?? 0,
 }));
@@ -75,6 +75,7 @@ const T = {
       nextDatesLead: "Seats are still open on these days:",
       tryAnother: "Please choose another day — this tasting runs Monday to Saturday at {t}.",
       fixedNote: "This tasting runs once a day, at {t} sharp.",
+      groupNote: "Online bookings take up to {n} guests. For a larger group, <a href=\"{href}\">contact us</a>.",
       upgradeText: "more generous portions of each snack, +{p} per person.",
       upgradeLine: "dinner",
       checkFirst: "Please check availability first.",
@@ -141,6 +142,7 @@ const T = {
       nextDatesLead: "Ainda há lugares nestes dias:",
       tryAnother: "Escolha outro dia, por favor — esta prova realiza-se de segunda a sábado, às {t}.",
       fixedNote: "Esta prova realiza-se uma vez por dia, às {t} em ponto.",
+      groupNote: "As reservas online aceitam até {n} pessoas. Para um grupo maior, <a href=\"{href}\">contacte-nos</a>.",
       upgradeText: "porções mais generosas de cada petisco, +{p} por pessoa.",
       upgradeLine: "jantar",
       checkFirst: "Verifique primeiro a disponibilidade.",
@@ -238,11 +240,12 @@ const faqSchema = {
 
           <div class="field">
             <label for="partySize">{t.guests}</label>
-            <input type="number" id="partySize" min="1" max="12" value="2" inputmode="numeric" />
+            <input type="number" id="partySize" min="1" max={selectRows[0].max} value="2" inputmode="numeric" />
           </div>
         </div>
 
         <p class="booking__note" id="fixed-note" hidden></p>
+        <p class="booking__note" id="group-note" data-href={contactsHref} hidden></p>
         <label class="consent booking__upgrade" id="upgrade-row" hidden>
           <input type="checkbox" id="upgrade" />
           <span><strong>{t.upgradeName}</strong> — <span id="upgrade-text"></span></span>
@@ -492,6 +495,8 @@ const faqSchema = {
     font-size: var(--step--1);
     color: var(--wine-700);
   }
+  /* The group-note link is inserted from script, so it carries no scoped attribute. */
+  .booking__note :global(a) { color: var(--wine-800); text-decoration: underline; text-underline-offset: 2px; }
   .booking__price {
     margin-top: 1rem;
     font-family: var(--font-mono);
@@ -709,7 +714,20 @@ const faqSchema = {
     partyEl.max = String(max);
     if (Number(partyEl.value) < min) partyEl.value = String(min);
     if (Number(partyEl.value) > max) partyEl.value = String(max);
+    applyGroupNote();
     updatePrice();
+  }
+  // Shown once the party reaches the online limit: larger groups go to Contacts.
+  const groupNote = $("group-note");
+  function applyGroupNote() {
+    const max = Number(partyEl.max);
+    if (Number(partyEl.value) > max) partyEl.value = String(max);
+    if (Number(partyEl.value) >= max) {
+      groupNote.innerHTML = L.groupNote.replace("{n}", String(max)).replace("{href}", groupNote.dataset.href || "");
+      groupNote.hidden = false;
+    } else {
+      groupNote.hidden = true;
+    }
   }
   function updatePrice() {
     const price = Number(selectedOption().dataset.price || "0");
@@ -860,7 +878,7 @@ const faqSchema = {
   // wire up
   typeEl.addEventListener("change", () => { updatePartyBounds(); applyFixedTime(); applyUpgrade(); resetAvailability(); });
   upgradeEl.addEventListener("change", updatePrice);
-  partyEl.addEventListener("input", () => { updatePrice(); resetAvailability(); });
+  partyEl.addEventListener("input", () => { applyGroupNote(); updatePrice(); resetAvailability(); });
   [dateEl, timeEl].forEach((el) => el.addEventListener("change", resetAvailability));
   checkBtn.addEventListener("click", checkAvailability);
   payBtn.addEventListener("click", pay);
