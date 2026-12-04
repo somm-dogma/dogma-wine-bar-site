@@ -35,7 +35,8 @@ export interface Tasting {
   /** Optional per-person add-on (EUR). Must match `upgrade` in netlify/lib/tastings.mjs. */
   upgradePrice?: number;
   /** Largest party bookable online. Must match `maxPeople` in netlify/lib/tastings.mjs.
-   *  Absent = 11 (resOS never seats 12 in one booking). */
+   *  Absent = 11: resOS table combinations jump from 11 seats to the whole room
+   *  (16–18), so 12–15 never fit; larger groups are sent to Contacts. */
   maxGuests?: number;
   image: ImageMetadata;
   alt: string;
@@ -60,7 +61,6 @@ export const tastings: Tasting[] = [
     price: "€36",
     duration: "90 min",
     fixedTime: "16:30",
-    maxGuests: 9,
     image: imgVinhoVerde,
     alt: "Map of the Vinho Verde sub-regions of northern Portugal",
     pt: {

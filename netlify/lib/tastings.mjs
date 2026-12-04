@@ -13,9 +13,7 @@ export const TASTINGS = {
     labelPt: "Vinho Verde, Além das Expectativas",
     pricePerPerson: 36, // EUR
     minPeople: 1,
-    // resOS seats at most 9 in one booking at 16:30 (measured 2026-12-04);
-    // bigger groups are sent to the contact page instead of a false "fully booked".
-    maxPeople: 9,
+    maxPeople: 11, // resOS never accepts 12 in one booking (measured 2026-12-04)
     durationMin: 90,
     // Group session: one fixed start time per day. Any other time is refused.
     fixedTime: "16:30",
