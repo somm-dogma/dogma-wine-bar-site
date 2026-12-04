@@ -484,6 +484,8 @@ const faqSchema = {
   }
 
   .booking__upgrade { margin: 1rem 0 0; }
+  /* .consent sets display:flex, which would otherwise override the hidden attribute. */
+  .booking__upgrade[hidden] { display: none; }
   .booking__upgrade strong { color: var(--ink); font-weight: 600; }
   .booking__note {
     margin-top: 0.9rem;
