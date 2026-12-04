@@ -51,7 +51,7 @@ export const services: Service[] = [
     eyebrow: "Wine Tasting",
     headline: "A careful selection of the very best of Portugal.",
     description:
-      "Six guided flights, from bright Vinho Verde to bold Portuguese icons. Every pour is led by our sommelier, at your table.",
+      "Two shared tastings a day and four private flights, from bright Vinho Verde to bold Portuguese icons. Every pour is led by our sommelier, at your table.",
     image: imgTasting,
     alt: "Vasilii serving wine to guests at the bottle wall inside Dogma",
     ctaLabel: "See more",
@@ -60,7 +60,7 @@ export const services: Service[] = [
       eyebrow: "Provas de vinho",
       headline: "Uma seleção cuidada do melhor que Portugal tem.",
       description:
-        "Seis provas guiadas, do Vinho Verde luminoso aos grandes ícones portugueses. Cada copo é servido pelo nosso escanção, à sua mesa.",
+        "Duas provas partilhadas por dia e quatro privadas, do Vinho Verde luminoso aos grandes ícones portugueses. Cada copo é servido pelo nosso escanção, à sua mesa.",
       alt: "Vasilii a servir vinho a clientes junto à parede de garrafas do Dogma",
       ctaLabel: "Saber mais",
     },
