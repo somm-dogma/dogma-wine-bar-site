@@ -11,7 +11,7 @@ import { ui } from "../i18n/ui";
 import heroImg from "../assets/images/hero-portrait.jpg";
 import placeImg from "../assets/images/moment-cheers.jpg";
 import cellarBg from "../assets/images/cellar-bg.jpg";
-import vasiliiMop from "../assets/images/vasilii-mop.jpg";
+import vasiliiMop from "../assets/images/vasilii-mop-competition.jpg";
 import vasiliiPalmela from "../assets/images/vasilii-palmela.jpg";
 
 // Moments gallery — 12 photos in Design's curated (non-sequential) order
@@ -58,7 +58,7 @@ const T = {
     credTitle: "The first Master of Port in Portugal.",
     credBody: "The Master of Port is the highest distinction awarded for Port wine expertise. Vasilii Grebencea is the first in Portugal to hold it — and one of the country’s top three sommeliers. Every tasting at Dogma is shaped by someone who has reached the very top of his craft, and who pours it as a conversation rather than a lecture.",
     credCta: "Taste with a Master of Port",
-    credAlt: "Vasilii Grebencea in focused preparation before the Master of Port evaluation",
+    credAlt: "Vasilii Grebencea examining a bottle during the Master of Port competition",
     recOver: "Recognition",
     recTitle: "A young bar, already noticed.",
     viewCert: "View certificate",
@@ -114,7 +114,7 @@ const T = {
     credTitle: "O primeiro Master of Port de Portugal.",
     credBody: "O Master of Port é a mais alta distinção atribuída ao conhecimento do vinho do Porto. Vasilii Grebencea é o primeiro em Portugal a recebê-la — e um dos três melhores escanções do país. Cada prova no Dogma é pensada por alguém que chegou ao topo do seu ofício e que serve o vinho como uma conversa, não como uma aula.",
     credCta: "Provar com um Master of Port",
-    credAlt: "Vasilii Grebencea em concentração antes da avaliação do Master of Port",
+    credAlt: "Vasilii Grebencea a examinar uma garrafa durante o concurso Master of Port",
     recOver: "Reconhecimento",
     recTitle: "Um bar jovem, já reconhecido.",
     viewCert: "Ver certificado",
@@ -661,7 +661,7 @@ const tastingsHref = r(lang, "tastings");
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: 70% center; /* face → arm → bottle; crowd and bust cropped */
   }
   .credential__title {
     font-family: var(--font-display);
