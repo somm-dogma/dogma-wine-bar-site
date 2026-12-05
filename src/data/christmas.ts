@@ -32,9 +32,9 @@ export const CHRISTMAS = {
   durationMinutes: 90, // latest start 20:00 → ends 21:30, inside the 22:00 close
   holdMinutes: 30, // seats held in resOS while the guest is on Stripe
   tiers: [
-    { id: "dogma", price: 48, name: { pt: "Selecção Dogma", en: "Dogma Selection" } },
-    { id: "topo", price: 72, name: { pt: "Selecção de Topo", en: "Top Selection" } },
-    { id: "iconica", price: 96, name: { pt: "Selecção Icónica", en: "Iconic Selection" } },
+    { id: "dogma", price: 48, name: { pt: "Seleção Dogma", en: "Dogma Selection" } },
+    { id: "topo", price: 72, name: { pt: "Seleção de Topo", en: "Top Selection" } },
+    { id: "iconica", price: 96, name: { pt: "Seleção Icónica", en: "Iconic Selection" } },
   ] as { id: TierId; price: number; name: Record<ChristmasLang, string> }[],
   defaultTier: "dogma" as TierId,
   recommendedTier: "topo" as TierId,
