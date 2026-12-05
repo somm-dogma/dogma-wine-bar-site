@@ -15,6 +15,45 @@ import { createBooking, checkAvailability } from "../lib/resos.mjs";
 import { getTasting } from "../lib/tastings.mjs";
 import { notifyTelegram, esc } from "../lib/notify.mjs";
 import { getCaseCategory } from "../lib/cases.mjs";
+import { confirmChristmas, releaseChristmas, seenEvent, markEvent } from "../lib/christmas.mjs";
+
+/* Jantar de Natal: the seats are already HELD in resOS (see
+   christmas-checkout.mjs), so the webhook confirms or releases that hold.
+   Idempotent by Stripe event id + per-step flags in the hold record.
+   On a resOS failure it answers 500 so Stripe retries (up to 3 days);
+   the sweeper is the second safety net. */
+const CHRISTMAS_EVENTS = new Set([
+  "checkout.session.completed",
+  "checkout.session.async_payment_succeeded",
+  "checkout.session.async_payment_failed",
+  "checkout.session.expired",
+]);
+
+async function handleChristmas(stripe, event) {
+  const session = event.data.object;
+  const bookingId = session.metadata?.resosBookingId || "";
+  try {
+    if (await seenEvent(event.id)) return new Response("already-processed", { status: 200 });
+    console.log(`[stripe-webhook] christmas ${event.type} ${event.id} resOS ${bookingId}`);
+
+    if (event.type === "checkout.session.expired" || event.type === "checkout.session.async_payment_failed") {
+      if (bookingId) await releaseChristmas(bookingId, event.type);
+    } else if (session.payment_status === "paid") {
+      await confirmChristmas(stripe, session);
+    }
+    // completed + unpaid = async method still settling → wait for the next event.
+
+    await markEvent(event.id);
+    return new Response("ok", { status: 200 });
+  } catch (err) {
+    console.error(`[stripe-webhook] christmas ${event.type} failed for resOS ${bookingId}:`, err?.message, err?.data ? JSON.stringify(err.data).slice(0, 300) : "");
+    await notifyTelegram(
+      `⚠️ <b>Natal webhook error</b> (${esc(event.type)}) — Stripe will retry\n` +
+        `resOS <code>${esc(bookingId)}</code> · session ${esc(session.id)}\nError: ${esc(err?.message)}`
+    ).catch(() => {});
+    return new Response("retry", { status: 500 });
+  }
+}
 
 export default async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
@@ -36,6 +75,11 @@ export default async (req) => {
   } catch (err) {
     console.error("[stripe-webhook] bad signature:", err?.message);
     return new Response("Invalid signature", { status: 400 });
+  }
+
+  const obj = event.data?.object;
+  if (CHRISTMAS_EVENTS.has(event.type) && obj?.metadata?.kind === "christmas") {
+    return handleChristmas(stripe, event);
   }
 
   if (event.type !== "checkout.session.completed") {

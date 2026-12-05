@@ -16,6 +16,7 @@
     "@fontsource/inter": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@fontsource/playfair-display": "^5.2.8",
+    "@netlify/blobs": "^11.1.12",
     "astro": "^5.0.0",
     "stripe": "^22.2.0"
   },

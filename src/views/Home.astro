@@ -6,6 +6,7 @@ import { tastings } from "../data/tastings";
 import TastingCard from "../components/TastingCard.astro";
 import { langFromPath, r } from "../i18n/routes";
 import { ui } from "../i18n/ui";
+import { CHRISTMAS } from "../data/christmas";
 
 // Hero + section photography (Design handoff)
 import heroImg from "../assets/images/hero-portrait.jpg";
@@ -36,6 +37,13 @@ import credIvv from "../assets/images/cred-ivv.png";
 
 const lang = langFromPath(Astro.url.pathname);
 const u = ui[lang];
+
+// Seasonal swap: the hero "Menu" button becomes "Jantar de Natal" until
+// CHRISTMAS.visibleUntil. Decided at build time AND re-checked in the browser
+// (inline script below), so it reverts on its own with no deploy. Menu stays
+// reachable from the nav and footer meanwhile.
+const christmasUntil = Date.parse(CHRISTMAS.visibleUntil);
+const showChristmas = Date.now() < christmasUntil;
 
 // Recognition ledger — 5 entries. Certificate links only where the PDF exists
 // in public/certificates/; the two Star Wine List entries point to the listing.
@@ -195,9 +203,29 @@ const tastingsHref = r(lang, "tastings");
       <div class="hero__cta" style="--d: 600ms">
         <a class="btn btn--cream" href={tastingsHref}>{u.bookTasting}</a>
         <a class="btn btn--ghost" href={site.booking.table} target="_blank" rel="noopener">{u.bookTable}</a>
-        <a class="btn btn--ghost" href={r(lang, "menu")}>{u.menu}</a>
+        {showChristmas ? (
+          <a
+            class="btn btn--ghost"
+            id="hero-seasonal"
+            href={r(lang, "christmas")}
+            data-until={christmasUntil}
+            data-fallback-href={r(lang, "menu")}
+            data-fallback-label={u.menu}
+          >{u.christmas}</a>
+        ) : (
+          <a class="btn btn--ghost" href={r(lang, "menu")}>{u.menu}</a>
+        )}
       </div>
       <p class="hero__place" style="--d: 700ms">{t.place}</p>
+      <script is:inline>
+        (function () {
+          var a = document.getElementById("hero-seasonal");
+          if (a && Date.now() >= Number(a.dataset.until)) {
+            a.href = a.dataset.fallbackHref;
+            a.textContent = a.dataset.fallbackLabel;
+          }
+        })();
+      </script>
     </div>
 
     <a class="hero__scroll" href="#place" aria-label={t.scroll}><span></span></a>

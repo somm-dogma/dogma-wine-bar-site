@@ -20,6 +20,7 @@ export const ui = {
     bookTasting: "Book a tasting",
     bookTable: "Book a table",
     menu: "Menu",
+    christmas: "Christmas Dinner",
     nav: {
       tastings: "Tastings",
       cases: "Signature Cases",
@@ -65,6 +66,7 @@ export const ui = {
     bookTasting: "Reservar uma prova",
     bookTable: "Reservar mesa",
     menu: "Carta",
+    christmas: "Jantar de Natal",
     nav: {
       tastings: "Provas",
       cases: "Caixas de Vinho",

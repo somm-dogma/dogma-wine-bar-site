@@ -31,6 +31,8 @@ export const routes = {
   bookingConfirmed: { en: "/booking-confirmed/", pt: "/pt/reserva-confirmada/" },
   caseConfirmed:    { en: "/case-confirmed/",    pt: "/pt/encomenda-confirmada/" },
   messageSent:      { en: "/obrigado/",          pt: "/pt/mensagem-enviada/" },
+  christmas:        { en: "/christmas-dinner/",  pt: "/pt/jantar-de-natal/" },
+  christmasThanks:  { en: "/christmas-dinner/thank-you/", pt: "/pt/jantar-de-natal/obrigado/" },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;

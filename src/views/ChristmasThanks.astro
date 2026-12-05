@@ -1,0 +1,125 @@
+---
+/* Jantar de Natal — success page. Summary is read server-side from the
+   Stripe session (/api/christmas-session); the policy comes from the one
+   shared constant. noindex, excluded from the sitemap. */
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { site } from "../data/site";
+import { CHRISTMAS, CHRISTMAS_POLICY, CHRISTMAS_CONTACT } from "../data/christmas";
+import { langFromPath, r } from "../i18n/routes";
+
+const lang = langFromPath(Astro.url.pathname);
+const policy = CHRISTMAS_POLICY[lang];
+const T = {
+  en: {
+    title: "Christmas Dinner booked", description: "Your Christmas Dinner at Dogma Wine Bar is booked.",
+    eyebrow: "Payment received", heading: "Your Christmas Dinner is booked.",
+    loading: "Loading your booking…",
+    sent: "We have sent the confirmation to {email}.",
+    pending: "Your payment is still being processed. As soon as it clears, we will send the confirmation to {email}.",
+    fallback: "Thank you — your payment went through. The confirmation is on its way by email.",
+    date: "Date", time: "Time", pax: "Guests", tier: "Wine selection", total: "Total paid",
+    questions: "Questions or changes? Write to", orCall: "or call",
+    home: "Back to home",
+  },
+  pt: {
+    title: "Jantar de Natal reservado", description: "O seu Jantar de Natal no Dogma Wine Bar está reservado.",
+    eyebrow: "Pagamento recebido", heading: "O seu Jantar de Natal está reservado.",
+    loading: "A carregar a sua reserva…",
+    sent: "Enviámos a confirmação para {email}.",
+    pending: "O pagamento ainda está a ser processado. Assim que for confirmado, enviamos a confirmação para {email}.",
+    fallback: "Obrigado — o pagamento foi concluído. A confirmação segue por email.",
+    date: "Data", time: "Hora", pax: "Pessoas", tier: "Selecção de vinhos", total: "Total pago",
+    questions: "Dúvidas ou alterações? Escreva para", orCall: "ou ligue para o",
+    home: "Voltar ao início",
+  },
+};
+const t = T[lang];
+const tierNames = Object.fromEntries(CHRISTMAS.tiers.map((x) => [x.id, x.name[lang]]));
+---
+
+<Base title={t.title} description={t.description} headerSolid noindex>
+  <PageHeader eyebrow={t.eyebrow} title={t.heading} />
+
+  <section class="section xt">
+    <div class="container xt__inner" id="xt" data-i18n={JSON.stringify(t)} data-lang={lang} data-tiers={JSON.stringify(tierNames)}>
+      <p class="lead" id="xt-msg" role="status">{t.loading}</p>
+
+      <dl class="xt__summary" id="xt-summary" hidden>
+        <div><dt>{t.date}</dt><dd id="xt-date"></dd></div>
+        <div><dt>{t.time}</dt><dd id="xt-time"></dd></div>
+        <div><dt>{t.pax}</dt><dd id="xt-pax"></dd></div>
+        <div><dt>{t.tier}</dt><dd id="xt-tier"></dd></div>
+        <div><dt>{t.total}</dt><dd id="xt-total"></dd></div>
+      </dl>
+
+      <h2 class="xt__h">{policy.title}</h2>
+      <ul class="xt__policy" role="list">
+        {policy.items.map((i) => <li>{i}</li>)}
+      </ul>
+
+      <p class="xt__meta">
+        {t.questions} <a href={`mailto:${CHRISTMAS_CONTACT}`}>{CHRISTMAS_CONTACT}</a> {t.orCall}
+        <a href={site.contact.phoneHref}>{site.contact.phone}</a>.
+      </p>
+      <a class="btn btn--primary" href={r(lang, "home")}>{t.home}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .xt { background: var(--cream); }
+  .xt__inner { max-width: 680px; }
+  .xt .lead { color: var(--ink); }
+  .xt__summary { margin: 1.8rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .xt__summary div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  .xt__summary dt { color: var(--ink-muted); font-size: var(--step--1); }
+  .xt__summary dd { margin: 0; font-family: var(--font-mono); color: var(--wine-800); text-align: right; }
+  .xt__h { font-size: var(--step-1); color: var(--wine-900); margin: 2.4rem 0 0.8rem; }
+  .xt__policy { list-style: none; padding: 0; margin: 0; }
+  .xt__policy li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); line-height: 1.6; font-size: var(--step--1); }
+  .xt__meta { margin: 1.8rem 0 2rem; color: var(--ink-soft); }
+  .xt__meta a { color: var(--wine-800); text-decoration: underline; text-underline-offset: 2px; }
+</style>
+
+<script>
+  const root = document.getElementById("xt")!;
+  const t: Record<string, string> = JSON.parse(root.dataset.i18n || "{}");
+  const tiers: Record<string, string> = JSON.parse(root.dataset.tiers || "{}");
+  const pt = root.dataset.lang === "pt";
+  const msg = document.getElementById("xt-msg")!;
+  const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+  const s = new URLSearchParams(location.search).get("s");
+
+  (async () => {
+    if (!s) { msg.textContent = t.fallback; return; }
+    try {
+      const res = await fetch("/api/christmas-session", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ s }),
+      });
+      if (!res.ok) throw new Error();
+      const d = await res.json();
+      const date = new Intl.DateTimeFormat(pt ? "pt-PT" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+        .format(new Date(`${d.date}T12:00:00Z`));
+      set("xt-date", date);
+      set("xt-time", pt ? String(d.time).replace(":", "h") : d.time);
+      set("xt-pax", String(d.pax));
+      set("xt-tier", tiers[d.tier] || d.tier);
+      set("xt-total", pt ? `${Number(d.total).toLocaleString("pt-PT")} €` : `€${Number(d.total).toLocaleString("en-GB")}`);
+      document.getElementById("xt-summary")!.hidden = false;
+      msg.textContent = (d.paid ? t.sent : t.pending).replace("{email}", d.email);
+
+      // Purchase event once per session (no tracker loaded today — see Christmas.astro).
+      const key = `xmas-purchase-${s}`;
+      if (d.paid && !sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, "1");
+        const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
+        const p = { value: d.total, currency: "EUR", transaction_id: s, tier: d.tier, pax: d.pax };
+        if (typeof w.gtag === "function") w.gtag("event", "christmas_purchase", p);
+        else if (Array.isArray(w.dataLayer)) w.dataLayer.push({ event: "christmas_purchase", ...p });
+      }
+    } catch {
+      msg.textContent = t.fallback;
+    }
+  })();
+</script>

@@ -13,12 +13,16 @@ const PATHS = {
     bookingConfirmed: "/booking-confirmed/",
     cases: "/signature-cases/",
     caseConfirmed: "/case-confirmed/",
+    christmas: "/christmas-dinner/",
+    christmasThanks: "/christmas-dinner/thank-you/",
   },
   pt: {
     tastings: "/pt/provas/",
     bookingConfirmed: "/pt/reserva-confirmada/",
     cases: "/pt/caixas-de-vinho/",
     caseConfirmed: "/pt/encomenda-confirmada/",
+    christmas: "/pt/jantar-de-natal/",
+    christmasThanks: "/pt/jantar-de-natal/obrigado/",
   },
 };
 

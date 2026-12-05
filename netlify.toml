@@ -280,6 +280,40 @@ to = "/.netlify/functions/create-case-checkout"
 status = 200
 force = true
 
+# Jantar de Natal (seasonal group dinner) — see netlify/lib/christmas.mjs.
+[[redirects]]
+from = "/api/christmas-availability"
+to = "/.netlify/functions/christmas-availability"
+status = 200
+force = true
+
+[[redirects]]
+from = "/api/christmas-checkout"
+to = "/.netlify/functions/christmas-checkout"
+status = 200
+force = true
+
+[[redirects]]
+from = "/api/christmas-release"
+to = "/.netlify/functions/christmas-release"
+status = 200
+force = true
+
+[[redirects]]
+from = "/api/christmas-session"
+to = "/.netlify/functions/christmas-session"
+status = 200
+force = true
+
+# Short, shareable PT address (WhatsApp, Instagram bio) → the real PT page.
+# The site keeps EN at the root and PT under /pt/, so the page itself lives
+# at /pt/jantar-de-natal/; this alias just makes the spoken URL work.
+[[redirects]]
+from = "/jantar-de-natal"
+to = "/pt/jantar-de-natal/"
+status = 301
+force = true
+
 # Portuguese 404 for anything unmatched under /pt/ (not forced: only applies
 # when no real page exists). Must sit above the generic catch-all.
 [[redirects]]

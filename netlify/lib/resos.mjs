@@ -71,9 +71,13 @@ async function resosFetch(path, { method = "GET", body, query } = {}) {
  * each with availableTimes[] (local restaurant time).
  * Returns { times: string[], openingHourByTime: Map<time, openingHourId> }.
  */
-export async function getAvailableTimes({ date, people }) {
+export async function getAvailableTimes({ date, people, onlyBookableOnline = false }) {
   const data = await resosFetch("/bookingFlow/times", {
-    query: { date, people: String(people) },
+    query: {
+      date,
+      people: String(people),
+      ...(onlyBookableOnline ? { onlyBookableOnline: "true" } : {}),
+    },
   });
   const times = [];
   const openingHourByTime = new Map();
@@ -142,6 +146,10 @@ export async function createBooking({
   metadata,
   referrer,
   status,
+  // Christmas holds pass false: resOS must not email the guest about an
+  // unpaid hold. Tastings keep the default (resOS sends its confirmation).
+  notifyGuest = true,
+  languageCode = "en",
 }) {
   const payload = {
     date,
@@ -150,12 +158,12 @@ export async function createBooking({
     duration: durationMin,
     ...(status ? { status } : {}),
     source: "website",
-    languageCode: "en",
+    languageCode,
     guest: {
       name: guest.name,
       email: guest.email,
       phone: guest.phone,
-      notificationEmail: true,
+      notificationEmail: notifyGuest,
       notificationSms: false,
     },
     ...(openingHourId ? { openingHourId } : {}),
@@ -167,6 +175,54 @@ export async function createBooking({
   const id = await resosFetch("/bookings", { method: "POST", body: payload });
   // resOS returns the new booking id as a bare JSON string.
   return typeof id === "string" ? id : id?._id || id?.id || null;
+}
+
+/* ------------------------------------------------------------------
+   Endpoints used by the Christmas group-dinner flow. Response bodies are
+   untyped in the resOS spec, so callers log unexpected shapes instead of
+   assuming fields.
+   ------------------------------------------------------------------ */
+
+/**
+ * Tables free for the WHOLE stay. fromDateTime/toDateTime are UTC ISO.
+ * GET /bookingFlow/availableTables?people&fromDateTime&toDateTime
+ * Returns { ok, count, raw } — ok=false only when resOS clearly says
+ * "nothing free" (empty array); an unknown shape is reported, not guessed.
+ */
+export async function getAvailableTables({ people, fromDateTime, toDateTime }) {
+  const data = await resosFetch("/bookingFlow/availableTables", {
+    query: { people: String(people), fromDateTime, toDateTime },
+  });
+  if (Array.isArray(data)) return { ok: data.length > 0, count: data.length, known: true };
+  const arr = data && (data.tables || data.availableTables);
+  if (Array.isArray(arr)) return { ok: arr.length > 0, count: arr.length, known: true };
+  return { ok: true, count: null, known: false, raw: data };
+}
+
+/** PUT /bookings/{id} — partial update (status, note). */
+export async function updateBooking(id, patch) {
+  return resosFetch(`/bookings/${encodeURIComponent(id)}`, { method: "PUT", body: patch });
+}
+
+/** PUT /bookings/{id}/cancel — releases the seats. */
+export async function cancelBooking(id) {
+  return resosFetch(`/bookings/${encodeURIComponent(id)}/cancel`, { method: "PUT", body: {} });
+}
+
+/** POST /bookings/{id}/restaurantNote — staff-only note. */
+export async function addRestaurantNote(id, text) {
+  return resosFetch(`/bookings/${encodeURIComponent(id)}/restaurantNote`, {
+    method: "POST",
+    body: { text },
+  });
+}
+
+/** POST /bookings/{id}/comment — with sendNotification, resOS emails the guest. */
+export async function addGuestComment(id, text, { sendNotification = true } = {}) {
+  return resosFetch(`/bookings/${encodeURIComponent(id)}/comment`, {
+    method: "POST",
+    body: { text, sendNotification },
+  });
 }
 
 export { TZ };

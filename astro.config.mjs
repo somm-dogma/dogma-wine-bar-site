@@ -17,6 +17,7 @@ export default defineConfig({
         ![
           "/booking-confirmed/", "/case-confirmed/", "/obrigado/", "/404/",
           "/pt/reserva-confirmada/", "/pt/encomenda-confirmada/", "/pt/mensagem-enviada/", "/pt/404/",
+          "/christmas-dinner/thank-you/", "/pt/jantar-de-natal/obrigado/",
         ].includes(new URL(page).pathname),
       // hreflang pairs from the route map, so Google links each English
       // page to its Portuguese twin (translated slugs can't be inferred).

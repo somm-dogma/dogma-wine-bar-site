@@ -64,6 +64,26 @@ Signature Cases (wine case orders) follow the same Stripe-first pattern but ship
 booking a table — `create-case-checkout.mjs` computes wine + shipping price from `cases.mjs` +
 `shipping.mjs`, and the webhook's `kind === "case"` branch just notifies Telegram (no resOS involved).
 
+### Jantar de Natal (seasonal group dinner, 6–18 pax)
+
+Different pattern on purpose: seats are **held in resOS before payment**, and config has ONE source.
+
+- `src/data/christmas.ts` is imported by the page AND the functions (esbuild bundles the TS) — prices,
+  dates, slots, lead time, hold time, cancellation policy. No second catalogue to sync.
+- `/api/christmas-availability` → resOS `/bookingFlow/times` (onlyBookableOnline) ∩ `CHRISTMAS.slots` ∩ lead time.
+- `/api/christmas-checkout` → re-validates everything, re-checks `/times` + `/availableTables` (full 90 min),
+  `POST /bookings` as a hold (`status: "approved"`, note `AWAITING PAYMENT…`, no guest email, never
+  `forceInsert`), records it in Netlify Blobs (store `christmas`), then Stripe Checkout (expires 31 min).
+- `stripe-webhook.mjs` → `kind === "christmas"`: completed/async_succeeded → `PUT /bookings/{id}`,
+  `restaurantNote` (PAGO · NIF), guest `comment` with `sendNotification` (= the confirmation email + policy);
+  expired/async_failed → `PUT /bookings/{id}/cancel`. Idempotent by event id + per-step flags; 500 on resOS
+  failure so Stripe retries.
+- `christmas-sweeper.mjs` (scheduled, 10 min) asks Stripe about every open hold and confirms or releases it.
+- `christmas-release.mjs`: guest cancelled on Stripe → expire session + release, so a retry isn't self-blocked.
+- Hero "Menu" button on Home shows "Jantar de Natal" until `CHRISTMAS.visibleUntil` (build + runtime check).
+- Stripe dashboard webhook must send `checkout.session.completed`, `.expired`, `.async_payment_succeeded`,
+  `.async_payment_failed`. MB WAY only when env `STRIPE_CHRISTMAS_MBWAY=1`.
+
 resOS auth is HTTP Basic with the API key as username, empty password (`netlify/lib/resos.mjs`). Required
 env vars: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESOS_API_KEY`, plus Telegram bot vars consumed by
 `notify.mjs`. These live only in Netlify env vars, never in client code.
