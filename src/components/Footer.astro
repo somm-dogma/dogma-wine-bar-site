@@ -2,10 +2,18 @@
 /* Shared footer — the merged "Visit" + contact block used on every page
    (the Home page uses this same component, no separate inline footer). */
 import { site } from "../data/site";
-import { langFromPath, r } from "../i18n/routes";
+import { langFromPath, alternatesOf, r, routes } from "../i18n/routes";
 import { ui } from "../i18n/ui";
+import { Image } from "astro:assets";
+import dogmaLogo from "../assets/images/dogma-logo.png";
 
-const lang = langFromPath(Astro.url.pathname);
+const currentPath = Astro.url.pathname;
+const lang = langFromPath(currentPath);
+const twin = alternatesOf(currentPath) ?? routes.home;
+const langs = [
+  { code: "en", short: "en", name: "English", href: twin.en },
+  { code: "pt", short: "pt", name: "Português", href: twin.pt },
+] as const;
 const t = ui[lang];
 const f = t.footer;
 
@@ -17,20 +25,22 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
 <footer class="visit">
   <div class="wrap visit__inner">
     <div class="visit__lead">
-      <p class="overline overline--center"><span class="rule"></span>{f.overline}<span class="rule"></span></p>
+      <a class="visit__brand" href={r(lang, "home")} aria-label={t.homeLabel}>
+        <Image src={dogmaLogo} alt="Dogma — Wine Bar &amp; Tasting" class="visit__logo" widths={[240, 360, 520]} sizes="(max-width: 760px) 150px, 180px" loading="lazy" />
+      </a>
       <h2 class="visit__title">{f.title}</h2>
       <p class="visit__tag">{f.tag}</p>
       <div class="visit__cta">
-        <a class="btn btn--cream" href={site.booking.table} target="_blank" rel="noopener">{t.bookTable}</a>
-        <a class="btn btn--ghost" href={r(lang, "tastings")}>{t.bookTasting}</a>
-        <a class="btn btn--ghost" href={r(lang, "menu")}>{t.menu}</a>
+        <a class="pill" href={site.booking.table} target="_blank" rel="noopener">{t.bookTable}</a>
+        <a class="caps-link" href={r(lang, "tastings")}>{t.bookTasting}</a>
+        <a class="caps-link" href={r(lang, "menu")}>{t.menu}</a>
       </div>
     </div>
 
     <div class="visit__grid">
       <div class="visit__col">
         <h3 class="visit__h">{f.services}</h3>
-        <ul class="visit__list">
+        <ul class="visit__list" role="list">
           <li><a href={r(lang, "menu")}>{t.menu}</a></li>
           <li><a href={r(lang, "tastings")}>{f.degustation}</a></li>
           <li><a href={r(lang, "cases")}>{f.wineBoxes}</a></li>
@@ -38,7 +48,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
       </div>
       <div class="visit__col">
         <h3 class="visit__h">{f.contacts}</h3>
-        <ul class="visit__list">
+        <ul class="visit__list" role="list">
           <li>
             <a href={mapsHref} target="_blank" rel="noopener">
               {site.contact.address}, {site.contact.postalCode} {site.contact.city}
@@ -50,7 +60,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
       </div>
       <div class="visit__col">
         <h3 class="visit__h">{f.company}</h3>
-        <ul class="visit__list">
+        <ul class="visit__list" role="list">
           <li><a href={`${r(lang, "home")}#place`}>{f.about}</a></li>
           <li><a href={r(lang, "sommelier")}>{f.sommelier}</a></li>
           <li><a href={r(lang, "masterOfPort")}>Master of Port</a></li>
@@ -61,95 +71,191 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
     <div class="visit__bottom">
       <p class="visit__copy">&copy; {new Date().getFullYear()} {site.name}. {f.rights}</p>
       <span class="visit__legal">
-        <a class="visit__privacy" href={r(lang, "privacy")}>{f.privacy}</a>
-        <a class="visit__privacy" href={r(lang, "cookies")}>{f.cookies}</a>
+        <a class="caps-link caps-link--sm" href={r(lang, "privacy")}>{f.privacy}</a>
+        <a class="caps-link caps-link--sm" href={r(lang, "cookies")}>{f.cookies}</a>
       </span>
+      <nav class="lang" aria-label={t.langSwitch}>
+        {langs.map((l, i) => (
+          <>
+            {i > 0 && <span class="lang__sep" aria-hidden="true">/</span>}
+            <a
+              class:list={["lang__opt", { "is-active": l.code === lang }]}
+              href={l.href}
+              hreflang={l.code === "pt" ? "pt-PT" : "en"}
+              lang={l.code === "pt" ? "pt-PT" : "en"}
+              title={l.name}
+              aria-label={l.name}
+              aria-current={l.code === lang ? "true" : undefined}
+            >{l.short}</a>
+          </>
+        ))}
+      </nav>
     </div>
   </div>
 </footer>
 
 <style>
+  /* Same language as the header: oxblood, one gold hairline, uppercase Inter
+     labels, gold only as accent, one gold-outline pill. */
   .visit {
-    background: var(--visit-bg);
-    color: var(--cream-body);
-    padding: clamp(88px, 12vw, 150px) 0 44px;
+    background: var(--wine-900);
+    border-top: 1px solid var(--line-dark);
+    color: var(--cream-soft);
+    padding: clamp(72px, 10vw, 128px) 0 36px;
   }
-  .wrap { width: 100%; max-width: var(--container-wide); margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
+  .wrap { width: 100%; max-width: var(--container-wide); margin-inline: auto; padding-inline: var(--gutter); }
 
-  .overline {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 11px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--brass);
-  }
-  .overline--center { justify-content: center; }
-  .rule { width: 34px; height: 1px; background: var(--brass); opacity: 0.9; }
-
+  /* ── Lead ── */
   .visit__lead { text-align: center; max-width: 640px; margin-inline: auto; }
+  .visit__brand { display: inline-block; line-height: 0; transition: opacity var(--dur-fast) ease; }
+  .visit__brand:hover { opacity: 0.85; }
+  .visit__logo { height: clamp(120px, 12vw, 150px); width: auto; display: block; }
   .visit__title {
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(34px, 4.6vw, 64px);
+    font-size: clamp(32px, 4vw, 54px);
     line-height: 1.06;
     letter-spacing: -0.012em;
-    color: #f8f1e2;
-    margin: 16px 0 14px;
+    color: var(--cream-50);
+    margin: clamp(28px, 4vw, 40px) 0 12px;
   }
   .visit__tag {
     font-family: var(--font-display);
     font-style: italic;
-    font-size: clamp(17px, 1.8vw, 20px);
+    font-size: clamp(17px, 1.6vw, 19px);
     color: var(--cream-soft);
+    margin: 0;
   }
-  .visit__cta { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 30px; }
-  .visit__cta .btn--ghost { color: var(--cream-50); }
+  .visit__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem clamp(1.4rem, 2.6vw, 2.2rem);
+    margin-top: 32px;
+  }
 
+  /* Gold-outline pill — identical to the header's Book button. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 1.35rem;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--cream-50);
+    transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  }
+  .pill:hover { background: var(--cream-50); border-color: var(--cream-50); color: var(--wine-900); }
+
+  /* Uppercase link with sliding gold hairline — identical to header nav links. */
+  .caps-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--cream-soft);
+    transition: color var(--dur-fast) ease;
+  }
+  .caps-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0.16em;
+    bottom: 0.7rem;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-mid) var(--ease-out);
+  }
+  .caps-link:hover { color: var(--cream-50); }
+  .caps-link:hover::after { transform: scaleX(1); }
+  .caps-link--sm { font-size: 0.7rem; letter-spacing: 0.14em; color: var(--cream-muted); }
+
+  /* ── Columns ── */
   .visit__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: clamp(28px, 5vw, 56px);
-    margin-top: clamp(56px, 9vw, 96px);
-    padding-top: clamp(40px, 5vw, 56px);
+    margin-top: clamp(56px, 8vw, 88px);
+    padding-top: clamp(36px, 5vw, 52px);
     border-top: 1px solid var(--line-dark);
   }
   .visit__h {
     font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 11px;
-    letter-spacing: 0.2em;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--brass);
-    margin-bottom: 14px;
+    color: var(--gold-300);
+    margin: 0 0 16px;
   }
-  .visit__col p, .visit__col a { color: var(--cream-body); line-height: 1.7; }
-  .visit__col a { transition: color var(--dur-fast) var(--ease-out); }
-  .visit__col a:hover { color: #f8f1e2; }
-  .visit__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-
-  .visit__bottom {
-    margin-top: clamp(56px, 9vw, 96px);
-    padding-top: 28px;
-    border-top: 1px solid var(--line-dark);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    font-size: var(--step--1);
+  .visit__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .visit__list a {
     color: var(--cream-soft);
+    line-height: 1.6;
+    background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 1px no-repeat;
+    transition: color var(--dur-fast) ease, background-size var(--dur-mid) var(--ease-out);
   }
-  .visit__copy { margin: 0; }
-  .visit__privacy { color: var(--cream-soft); transition: color var(--dur-fast) var(--ease-out); }
-  .visit__privacy:hover { color: #f8f1e2; }
-  .visit__legal { display: inline-flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; justify-content: center; }
+  .visit__list a:hover { color: var(--cream-50); background-size: 100% 1px; }
+
+  /* ── Bottom bar ── */
+  .visit__bottom {
+    margin-top: clamp(56px, 8vw, 88px);
+    padding-top: 20px;
+    border-top: 1px solid var(--line-dark);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px 24px;
+  }
+  .visit__copy { margin: 0; font-size: 0.78rem; color: var(--cream-muted); }
+  .visit__legal { display: inline-flex; flex-wrap: wrap; gap: 0 1.6rem; justify-content: center; }
+
+  .lang {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .lang__opt {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.15rem;
+    color: var(--cream-muted);
+    transition: color var(--dur-fast) ease;
+  }
+  .lang__opt:hover,
+  .lang__opt.is-active { color: var(--cream-50); }
+  .lang__sep { color: var(--cream-muted); opacity: 0.6; }
+
+  .visit a:focus-visible { outline: 1px solid var(--gold-300); outline-offset: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caps-link::after, .visit__list a { transition: none; }
+  }
 
   @media (max-width: 760px) {
-    .visit__grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-    .visit__bottom { justify-content: center; text-align: center; }
+    .visit__grid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 36px; }
+    .visit__bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 4px; }
+    .visit__copy { order: 3; margin-top: 8px; }
+    .lang { justify-self: center; order: 2; }
   }
 </style>
