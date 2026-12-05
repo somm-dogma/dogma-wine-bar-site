@@ -6,7 +6,7 @@ import TastingCard from "../components/TastingCard.astro";
 import { langFromPath, r, HTML_LANG } from "../i18n/routes";
 import { euro } from "../i18n/ui";
 import cellarBg from "../assets/images/cellar-bg.jpg";
-import vasiliiDoorway from "../assets/images/dogma-8.jpeg";
+import vasiliiNosing from "../assets/images/vasilii-nosing-port.jpg";
 
 const lang = langFromPath(Astro.url.pathname);
 
@@ -46,7 +46,7 @@ const T = {
     fullName: "Full name", email: "Email", phone: "Phone", honeypot: "Leave this empty",
     consentA: "I have read and accept the", privacy: "Privacy Policy", consentB: "and consent to Dogma storing my details to manage this booking.",
     pay: "Pay & confirm",
-    hostAlt: "Vasilii Grebencea holding a bottle at the doorway of Dogma, 238",
+    hostAlt: "Vasilii Grebencea nosing a glass of Port",
     hostOver: "Your host", hostTitle: "Guided by a Master of Port.",
     hostBody: "Every flight is designed by Vasilii Grebencea — the first Master of Port in Portugal and one of the country's top three sommeliers. Expect the rare bottles, the real stories, and a tasting that feels like a conversation, not a lecture.",
     meet: "Meet Vasilii",
@@ -113,7 +113,7 @@ const T = {
     fullName: "Nome completo", email: "Email", phone: "Telemóvel", honeypot: "Deixe este campo vazio",
     consentA: "Li e aceito a", privacy: "Política de Privacidade", consentB: "e autorizo o Dogma a guardar os meus dados para gerir esta reserva.",
     pay: "Pagar e confirmar",
-    hostAlt: "Vasilii Grebencea com uma garrafa à porta do Dogma, no número 238",
+    hostAlt: "Vasilii Grebencea a avaliar o aroma de um copo de vinho do Porto",
     hostOver: "O seu anfitrião", hostTitle: "Guiado por um Master of Port.",
     hostBody: "Cada prova é concebida por Vasilii Grebencea — o primeiro Master of Port de Portugal e um dos três melhores escanções do país. Conte com garrafas raras, histórias verdadeiras e uma prova que é uma conversa, não uma aula.",
     meet: "Conhecer o Vasilii",
@@ -302,7 +302,7 @@ const faqSchema = {
       <aside class="host">
         <figure class="host__media">
           <Image
-            src={vasiliiDoorway}
+            src={vasiliiNosing}
             alt={t.hostAlt}
             widths={[360, 640, 900]}
             sizes="(max-width: 760px) 100vw, 40vw"
@@ -423,7 +423,7 @@ const faqSchema = {
     overflow: hidden;
     box-shadow: 0 30px 70px -38px rgba(42, 10, 17, 0.5);
   }
-  .host__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .host__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 52% center; /* nose on the rim → glass → hand */ }
   .host__title { font-size: var(--step-2); color: var(--wine-900); margin: 0.4rem 0 0.8rem; }
   .host__body { color: var(--ink-soft); max-width: 52ch; margin-bottom: 1.4rem; line-height: 1.7; }
   @media (max-width: 760px) {
