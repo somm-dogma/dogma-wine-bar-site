@@ -100,13 +100,14 @@ const langs = [
     inset: 0 0 -40px 0;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgba(43, 10, 17, 0.7), rgba(43, 10, 17, 0));
+    background: linear-gradient(to bottom, rgba(18, 16, 17, 0.72), rgba(18, 16, 17, 0));
     transition: opacity var(--dur-mid) var(--ease-out);
   }
   .site-header.is-scrolled,
   .site-header.is-solid,
   .site-header.is-open {
-    background: var(--wine-900);
+    background: var(--silk-grain), var(--silk-sheen);
+    background-color: var(--silk-900);
     border-bottom-color: var(--line-dark);
   }
   .site-header.is-scrolled::before,
@@ -219,7 +220,7 @@ const langs = [
     color: var(--cream-50);
     transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
   }
-  .book:hover { background: var(--cream-50); border-color: var(--cream-50); color: var(--wine-900); }
+  .book:hover { background: var(--cream-50); border-color: var(--cream-50); color: var(--silk-900); }
   .book__short { display: none; }
 
   .nav__link:focus-visible,
@@ -281,7 +282,7 @@ const langs = [
       height: calc(100dvh - var(--header-h));
       overflow-y: auto;
       padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) 3rem;
-      background: var(--wine-900);
+      background: var(--silk-grain), var(--silk-900);
       opacity: 0;
       visibility: hidden;
       transform: translateY(-8px);
