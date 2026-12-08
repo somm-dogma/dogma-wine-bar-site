@@ -98,7 +98,8 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
   /* Same language as the header: oxblood, one gold hairline, uppercase Inter
      labels, gold only as accent, one gold-outline pill. */
   .visit {
-    background: var(--wine-900);
+    background: var(--silk-grain), linear-gradient(180deg, var(--silk-800) 0%, var(--silk-900) 45%);
+    background-color: var(--silk-900);
     border-top: 1px solid var(--line-dark);
     color: var(--cream-soft);
     padding: clamp(72px, 10vw, 128px) 0 36px;
@@ -152,7 +153,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
     color: var(--cream-50);
     transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
   }
-  .pill:hover { background: var(--cream-50); border-color: var(--cream-50); color: var(--wine-900); }
+  .pill:hover { background: var(--cream-50); border-color: var(--cream-50); color: var(--silk-900); }
 
   /* Uppercase link with sliding gold hairline — identical to header nav links. */
   .caps-link {
