@@ -26,7 +26,7 @@ export const site = {
 
   // Each line shows as "days — time"
   hours: [
-    { days: "Monday – Saturday", time: "16:00 – 22:00" },
+    { days: "Monday – Saturday", time: "12:00 – 22:00" },
     { days: "Sunday", time: "Closed" },
   ],
 

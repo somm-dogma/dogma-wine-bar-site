@@ -113,11 +113,11 @@ export function euro(lang: Lang, amount: number | string): string {
 /** Hours lines for the footer/contacts, per language. */
 export const hours = {
   en: [
-    { days: "Monday – Saturday", time: "16:00 – 22:00" },
+    { days: "Monday – Saturday", time: "12:00 – 22:00" },
     { days: "Sunday", time: "Closed" },
   ],
   pt: [
-    { days: "Segunda a sábado", time: "16:00 – 22:00" },
+    { days: "Segunda a sábado", time: "12:00 – 22:00" },
     { days: "Domingo", time: "Encerrado" },
   ],
 } satisfies Record<Lang, { days: string; time: string }[]>;
