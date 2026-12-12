@@ -8,9 +8,19 @@
 
 export async function notifyTelegram(text) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) return { ok: false, skipped: "not configured" };
+  // One or more chats, comma-separated (e.g. Vasilii and Tetyana).
+  const chatIds = String(process.env.TELEGRAM_CHAT_ID || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (!token || chatIds.length === 0) return { ok: false, skipped: "not configured" };
 
+  // Each chat on its own: one person's problem never stops the others' message.
+  const results = await Promise.all(chatIds.map((chatId) => sendOne(token, chatId, text)));
+  return { ok: results.some((r) => r.ok), results };
+}
+
+async function sendOne(token, chatId, text) {
   try {
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
