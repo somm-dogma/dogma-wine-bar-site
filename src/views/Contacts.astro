@@ -259,10 +259,10 @@ const country = lang === "pt" ? "Portugal" : site.contact.country;
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(20, 12, 8, 0.5) 0%, rgba(20, 12, 8, 0.2) 36%, rgba(20, 12, 8, 0.4) 66%, rgba(20, 12, 8, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(11, 10, 10, 0.5) 0%, rgba(11, 10, 10, 0.2) 36%, rgba(11, 10, 10, 0.4) 66%, rgba(11, 10, 10, 0.9) 100%);
   }
   .chero__inner { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(52px, 8vh, 88px); padding-top: calc(var(--header-h) + 2rem); }
-  .chero__eyebrow { color: #e8d9be; margin-bottom: 26px; }
+  .chero__eyebrow { color: #d9d4cb; margin-bottom: 26px; }
   .chero__rule { width: 38px; height: 1px; background: var(--gold); }
   .chero__title {
     font-family: var(--font-display);
@@ -270,7 +270,7 @@ const country = lang === "pt" ? "Portugal" : site.contact.country;
     font-size: clamp(44px, 5.8vw, 84px);
     line-height: 1.06;
     letter-spacing: -0.02em;
-    color: #f8f1e2;
+    color: #f3f0ea;
     margin: 0;
     max-width: 16ch;
     text-wrap: balance;
@@ -295,7 +295,7 @@ const country = lang === "pt" ? "Portugal" : site.contact.country;
   .cblock__addr:hover { color: var(--port-deep); }
   .cblock__maps { font-family: var(--font-body); font-size: 14px; color: var(--port-deep); margin-top: 16px; }
   .chours__row { display: flex; justify-content: space-between; max-width: 320px; font-family: var(--font-body); font-size: 16px; color: var(--ink-soft); padding: 8px 0; }
-  .chours__row--b { border-top: 1px solid rgba(40, 25, 18, 0.1); }
+  .chours__row--b { border-top: 1px solid rgba(20, 18, 18, 0.1); }
   .chours__time { font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
   .chours__closed { font-family: var(--font-mono); font-size: 14px; color: var(--brass-mid); }
   .creach { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 13px; font-size: 16px; }
@@ -308,11 +308,11 @@ const country = lang === "pt" ? "Portugal" : site.contact.country;
     min-height: clamp(360px, 52vw, 560px);
     border-radius: var(--radius-card);
     overflow: hidden;
-    border: 1px solid rgba(58, 46, 34, 0.14);
-    box-shadow: 0 26px 60px -32px rgba(42, 10, 17, 0.42);
-    background: #2a1a12;
+    border: 1px solid rgba(20, 18, 18, 0.14);
+    box-shadow: none;
+    background: var(--parchment-deep);
   }
-  .cmap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(0.82) brightness(0.92); }
+  .cmap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }
 
   /* ── MESSAGE FORM ── */
   .cform-section { background: var(--cream); padding-top: 0; }
@@ -334,7 +334,7 @@ const country = lang === "pt" ? "Portugal" : site.contact.country;
   .form-group input, .form-group select, .form-group textarea {
     padding: 0.85rem 1rem;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 0;
     font-family: inherit;
     font-size: var(--step-0);
     color: var(--ink);
@@ -344,7 +344,7 @@ const country = lang === "pt" ? "Portugal" : site.contact.country;
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
     outline: none;
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.18);
+    box-shadow: none;
   }
   .form-group textarea { resize: vertical; font-family: var(--font-body); }
   .form-consent { display: flex; align-items: flex-start; gap: 0.6rem; }
@@ -356,7 +356,7 @@ const country = lang === "pt" ? "Portugal" : site.contact.country;
   .cform__error {
     margin: 0;
     padding: 0.8rem 1rem;
-    border-radius: 8px;
+    border-radius: 0;
     background: rgba(160, 60, 60, 0.1);
     border: 1px solid #a14444;
     color: #7a2e2e;

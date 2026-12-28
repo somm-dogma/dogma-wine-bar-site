@@ -80,9 +80,9 @@ const langs = [
 
 <style>
   /* ── Shell ───────────────────────────────────────────────────────────
-     One visual language: hairlines, uppercase Inter, gold only as accent.
-     Transparent over the hero (with a scrim), solid oxblood elsewhere,
-     separated from content by a single gold hairline — no heavy shadow. */
+     One line: hairlines, sentence-case Hanken, the red dot on Book only.
+     Transparent over the hero (with a scrim), solid black elsewhere,
+     separated from content by a single hairline — no heavy shadow. */
   .site-header {
     position: fixed;
     inset: 0 0 auto 0;
@@ -100,7 +100,7 @@ const langs = [
     inset: 0 0 -40px 0;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgba(18, 16, 17, 0.72), rgba(18, 16, 17, 0));
+    background: linear-gradient(to bottom, rgba(11, 10, 10, 0.85), rgba(11, 10, 10, 0));
     transition: opacity var(--dur-mid) var(--ease-out);
   }
   .site-header.is-scrolled,
@@ -150,10 +150,10 @@ const langs = [
     position: relative;
     display: inline-block;
     padding: 0.5rem 0;
-    font-size: 0.78rem;
+    font-size: 0.9rem;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     white-space: nowrap;
     color: var(--cream-soft);
     transition: color var(--dur-fast) ease;
@@ -165,14 +165,14 @@ const langs = [
     right: 0.16em; /* trailing letter-spacing */
     bottom: 0.15rem;
     height: 1px;
-    background: var(--gold);
+    background: var(--cream-50);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur-mid) var(--ease-out);
   }
   .nav__link:hover { color: var(--cream-50); }
   .nav__link:hover::after { transform: scaleX(1); }
-  .nav__link--active { color: var(--gold-300); }
+  .nav__link--active { color: var(--cream-50); }
   .nav__link--active::after { transform: scaleX(1); }
 
   /* ── Right cluster: language · book · (menu) ──────────────────────── */
@@ -187,10 +187,10 @@ const langs = [
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
   }
   .lang__opt {
     display: inline-flex;
@@ -210,16 +210,18 @@ const langs = [
     justify-content: center;
     min-height: 42px;
     padding: 0 1.35rem;
-    border: 1px solid var(--gold);
-    border-radius: 999px;
-    font-size: 0.74rem;
+    gap: 0.65em;
+    border: 1px solid rgba(243, 240, 234, 0.55);
+    border-radius: 0;
+    font-size: 0.88rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     white-space: nowrap;
     color: var(--cream-50);
     transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
   }
+  .book::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
   .book:hover { background: var(--cream-50); border-color: var(--cream-50); color: var(--silk-900); }
   .book__short { display: none; }
 
@@ -302,7 +304,7 @@ const langs = [
       color: var(--cream-50);
     }
     .nav__link::after { display: none; }
-    .nav__link--active { color: var(--gold-300); }
+    .nav__link--active { color: var(--cream-50); }
   }
 
   @media (max-width: 480px) {

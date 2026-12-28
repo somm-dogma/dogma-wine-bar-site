@@ -388,13 +388,13 @@ const menuSchema = {
     transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
   }
   .xm-tier:hover .xm-tier__body { border-color: var(--brass); }
-  .xm-tier input:checked + .xm-tier__body { border-color: var(--wine-800); box-shadow: 0 0 0 1px var(--wine-800), var(--shadow-md); }
+  .xm-tier input:checked + .xm-tier__body { border-color: var(--wine-800); box-shadow: none; }
   .xm-tier input:focus-visible + .xm-tier__body { outline: 2px solid var(--wine-800); outline-offset: 3px; }
   .xm-tier__badge {
     align-self: flex-start;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none;
     color: var(--cream-50); background: var(--wine-800);
-    padding: 0.3em 0.75em; border-radius: 999px;
+    padding: 0.3em 0.75em; border-radius: 0;
   }
   .xm-tier__name { font-family: var(--font-display); font-size: var(--step-1); color: var(--wine-900); line-height: 1.15; }
   .xm-tier__price { font-family: var(--font-mono); font-size: var(--step-0); color: var(--wine-800); }
@@ -415,8 +415,8 @@ const menuSchema = {
   .field input, .field select, .field textarea {
     min-height: 48px;
     padding: 0.75rem 0.9rem;
-    border: 1px solid rgba(40, 25, 18, 0.28);
-    border-radius: 8px;
+    border: 1px solid rgba(20, 18, 18, 0.28);
+    border-radius: 0;
     font: inherit; font-size: 16px; /* 16px: no iOS zoom on focus */
     color: var(--ink); background: var(--paper);
     width: 100%;
@@ -437,7 +437,7 @@ const menuSchema = {
   .xm-chips :global(.xm-chip input) { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .xm-chips :global(.xm-chip span) {
     display: flex; align-items: center; justify-content: center; min-height: 48px;
-    border: 1px solid var(--brass); border-radius: 999px; background: var(--paper);
+    border: 1px solid var(--brass); border-radius: 0; background: var(--paper);
     font-family: var(--font-mono); font-size: var(--step--1); color: var(--wine-800);
     transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
   }
@@ -445,7 +445,7 @@ const menuSchema = {
   .xm-chips :global(.xm-chip input:focus-visible + span) { outline: 2px solid var(--wine-800); outline-offset: 2px; }
 
   .xm-status { margin-top: 1rem; font-size: var(--step--1); color: var(--ink-soft); line-height: 1.55; min-height: 1.5em; }
-  .xm-status.is-no { padding: 0.85rem 1rem; border-radius: 8px; background: rgba(160, 60, 60, 0.08); border: 1px solid #a14444; color: #7a2e2e; }
+  .xm-status.is-no { padding: 0.85rem 1rem; border-radius: 0; background: rgba(160, 60, 60, 0.08); border: 1px solid #a14444; color: #7a2e2e; }
   .xm-status :global(a), .xm-error :global(a) { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
   .xm-details { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
@@ -461,7 +461,7 @@ const menuSchema = {
   @media (min-width: 560px) { .xm-pay { width: auto; } }
   .xm-pay[disabled] { opacity: 0.6; cursor: progress; transform: none; }
   .xm-alert, .xm-error {
-    margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: var(--step--1); line-height: 1.5;
+    margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 0; font-size: var(--step--1); line-height: 1.5;
   }
   .xm-alert { background: var(--paper); border: 1px solid var(--brass); color: var(--wine-800); }
   .xm-error { background: rgba(160, 60, 60, 0.08); border: 1px solid #a14444; color: #7a2e2e; }

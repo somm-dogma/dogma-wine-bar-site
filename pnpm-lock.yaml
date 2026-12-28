@@ -11,18 +11,15 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.3
         version: 3.7.3
-      '@fontsource/cormorant-garamond':
-        specifier: ^5.2.11
-        version: 5.2.11
-      '@fontsource/inter':
-        specifier: ^5.2.8
-        version: 5.2.8
-      '@fontsource/jetbrains-mono':
-        specifier: ^5.2.8
-        version: 5.2.8
-      '@fontsource/playfair-display':
-        specifier: ^5.2.8
-        version: 5.2.8
+      '@fontsource/hanken-grotesk':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/libre-caslon-display':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/libre-caslon-text':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@netlify/blobs':
         specifier: ^11.1.12
         version: 11.1.12
@@ -402,17 +399,14 @@ packages:
   '@fastify/busboy@3.2.7':
     resolution: {integrity: sha512-IVR+ecpSAJX1VOn0VsDccT8dIqgekrpzxgDrZxdZoz+DCYh3OyYyaBS52zsz+qu6ruPeMrFo2fjZoMvp8SLYnQ==}
 
-  '@fontsource/cormorant-garamond@5.2.11':
-    resolution: {integrity: sha512-5JjpN023lhA5soijgVT0BdRGzmlijm402ppjccMd6h+vRE0mX2lJnE+41UPfnlidrkV9/rCo1mf58WZlHnB0CA==}
+  '@fontsource/hanken-grotesk@6.0.1':
+    resolution: {integrity: sha512-Auk4OCMorPsObtomWwmUcwLaHdCbl/QdW57n02vY4PjjpEeoRyGdjuIWWNDIn+A62k/h8FgJCWzM/Xpscr0Zew==}
 
-  '@fontsource/inter@5.2.8':
-    resolution: {integrity: sha512-P6r5WnJoKiNVV+zvW2xM13gNdFhAEpQ9dQJHt3naLvfg+LkF2ldgSLiF4T41lf1SQCM9QmkqPTn4TH568IRagg==}
+  '@fontsource/libre-caslon-display@6.0.0':
+    resolution: {integrity: sha512-gdocJVuOI5X62n0ZLHFI5EJf0yjZlvmp1rumCwdd/czuqAbLqPYLpTiN8/72RUfQkrAVv3rfcf/TeIRc+nNWuQ==}
 
-  '@fontsource/jetbrains-mono@5.2.8':
-    resolution: {integrity: sha512-6w8/SG4kqvIMu7xd7wt6x3idn1Qux3p9N62s6G3rfldOUYHpWcc2FKrqf+Vo44jRvqWj2oAtTHrZXEP23oSKwQ==}
-
-  '@fontsource/playfair-display@5.2.8':
-    resolution: {integrity: sha512-fUEhib70SszNhQVsGbUMSsWJhr7Je0rdeuZdtGpDNu0GKF1xJM8QhpI/y0pckU25GcChXm9TLOmeZupkvvZo2g==}
+  '@fontsource/libre-caslon-text@6.0.0':
+    resolution: {integrity: sha512-3bXdicA1WnzTEJDydlB6RjCJW8yJZZk7JxVXBes9YozjOZOGbyZ5Fe8DaP2YdPIUfaIPnNrKvjHjs3MsaQ+DBA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2190,13 +2184,11 @@ snapshots:
 
   '@fastify/busboy@3.2.7': {}
 
-  '@fontsource/cormorant-garamond@5.2.11': {}
+  '@fontsource/hanken-grotesk@6.0.1': {}
 
-  '@fontsource/inter@5.2.8': {}
+  '@fontsource/libre-caslon-display@6.0.0': {}
 
-  '@fontsource/jetbrains-mono@5.2.8': {}
-
-  '@fontsource/playfair-display@5.2.8': {}
+  '@fontsource/libre-caslon-text@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 

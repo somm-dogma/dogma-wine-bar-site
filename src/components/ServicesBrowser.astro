@@ -66,8 +66,8 @@ const services = allServices.map((s) => localizeService(s, lang));
     align-items: center;
     white-space: nowrap;
     padding: 10px 22px;
-    border-radius: 999px;
-    border: 1px solid rgba(62, 15, 24, 0.3);
+    border-radius: 0;
+    border: 1px solid rgba(20, 18, 18, 0.3);
     font-family: var(--font-body);
     font-weight: 600;
     font-size: var(--step--1);
@@ -76,7 +76,7 @@ const services = allServices.map((s) => localizeService(s, lang));
     text-decoration: none;
     transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
   }
-  .sb-pill:hover { border-color: rgba(62, 15, 24, 0.6); }
+  .sb-pill:hover { border-color: rgba(20, 18, 18, 0.6); }
   .sb-pill--active {
     background: var(--gold);
     border-color: var(--gold);

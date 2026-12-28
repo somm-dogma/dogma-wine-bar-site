@@ -370,7 +370,7 @@ const faqSchema = {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(120deg, rgba(42, 10, 17, 0.94), rgba(42, 10, 17, 0.72) 60%, rgba(42, 10, 17, 0.9));
+    background: linear-gradient(120deg, rgba(15, 14, 14, 0.94), rgba(15, 14, 14, 0.72) 60%, rgba(15, 14, 14, 0.9));
   }
   .thero__inner { position: relative; z-index: 2; max-width: 56ch; }
   .thero .eyebrow { display: flex; align-items: center; gap: 14px; }
@@ -381,7 +381,7 @@ const faqSchema = {
     font-size: clamp(2.6rem, 1.9rem + 3.4vw, 4.4rem);
     line-height: 1.04;
     letter-spacing: -0.015em;
-    color: #f8f1e2;
+    color: #f3f0ea;
     margin: 14px 0 18px;
   }
   .thero__sub {
@@ -421,7 +421,7 @@ const faqSchema = {
     aspect-ratio: 4 / 5;
     border-radius: var(--radius-card);
     overflow: hidden;
-    box-shadow: 0 30px 70px -38px rgba(42, 10, 17, 0.5);
+    box-shadow: none;
   }
   .host__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 52% center; /* nose on the rim → glass → hand */ }
   .host__title { font-size: var(--step-2); color: var(--wine-900); margin: 0.4rem 0 0.8rem; }
@@ -438,7 +438,7 @@ const faqSchema = {
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: none;
     scroll-margin-top: calc(var(--header-h) + 1rem);
   }
   .booking__title { font-size: var(--step-2); color: var(--wine-900); }
@@ -446,8 +446,8 @@ const faqSchema = {
   .booking__alert {
     margin-top: 1.2rem;
     padding: 0.8rem 1rem;
-    border-radius: 8px;
-    background: rgba(201, 168, 106, 0.16);
+    border-radius: 0;
+    background: rgba(243, 240, 234, 0.16);
     border: 1px solid var(--gold);
     color: var(--wine-800);
     font-size: var(--step--1);
@@ -472,7 +472,7 @@ const faqSchema = {
   .field select {
     padding: 0.8rem 0.9rem;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 0;
     font-family: inherit;
     font-size: var(--step-0);
     color: var(--ink);
@@ -483,7 +483,7 @@ const faqSchema = {
   .field select:focus {
     outline: none;
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.18);
+    box-shadow: none;
   }
 
   .booking__upgrade { margin: 1rem 0 0; }
@@ -512,7 +512,7 @@ const faqSchema = {
   .booking__status {
     margin-top: 1.4rem;
     padding: 0.9rem 1.1rem;
-    border-radius: 8px;
+    border-radius: 0;
     font-size: var(--step-0);
     line-height: 1.5;
   }
@@ -525,7 +525,7 @@ const faqSchema = {
   .slots__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .slot-chip {
     padding: 0.5em 1em;
-    border-radius: 999px;
+    border-radius: 0;
     border: 1px solid var(--gold);
     background: var(--paper);
     color: var(--wine-800);
@@ -553,7 +553,7 @@ const faqSchema = {
   .booking__error {
     margin-top: 1rem;
     padding: 0.8rem 1rem;
-    border-radius: 8px;
+    border-radius: 0;
     background: rgba(160, 60, 60, 0.1);
     border: 1px solid #a14444;
     color: #7a2e2e;
@@ -578,7 +578,7 @@ const faqSchema = {
     text-wrap: balance;
   }
   .info-item p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.65; }
-  .info-item a { color: var(--port-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(126,34,48,0.3); transition: text-decoration-color 0.2s ease; }
+  .info-item a { color: var(--port-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(20, 18, 18,0.3); transition: text-decoration-color 0.2s ease; }
   .info-item a:hover { text-decoration-color: var(--port-deep); }
   .info-mono { font-family: var(--font-mono); }
 

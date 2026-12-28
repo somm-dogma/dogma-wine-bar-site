@@ -241,7 +241,7 @@ const medallions = medallionBase.map((m, i) => ({ ...m, desc: t.medDesc[i], alt:
     padding: calc(var(--header-h) + clamp(2rem, 8vw, 5rem)) clamp(24px, 4vw, 64px) clamp(56px, 8vw, 96px);
     max-width: 680px;
   }
-  .shero__eyebrow { color: #e8d9be; margin-bottom: 30px; }
+  .shero__eyebrow { color: #d9d4cb; margin-bottom: 30px; }
   .shero__rule { width: 38px; height: 1px; background: var(--gold); }
   .shero__name {
     font-family: var(--font-display);
@@ -249,7 +249,7 @@ const medallions = medallionBase.map((m, i) => ({ ...m, desc: t.medDesc[i], alt:
     font-size: clamp(44px, 5.6vw, 82px);
     line-height: 1.04;
     letter-spacing: -0.02em;
-    color: #f8f1e2;
+    color: #f3f0ea;
     margin: 0;
     text-wrap: balance;
   }
@@ -264,19 +264,19 @@ const medallions = medallionBase.map((m, i) => ({ ...m, desc: t.medDesc[i], alt:
   }
   .shero__stat { display: flex; align-items: center; gap: 22px; margin-top: 46px; }
   .shero__no { font-family: var(--font-mono); font-weight: 300; font-size: 34px; color: var(--gold); }
-  .shero__div { width: 1px; height: 40px; background: rgba(201, 168, 106, 0.4); }
+  .shero__div { width: 1px; height: 40px; background: rgba(243, 240, 234, 0.4); }
   .shero__statlabel {
     font-family: var(--font-body);
     font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--gold);
     line-height: 1.55;
     max-width: 22ch;
   }
-  .shero__media { position: relative; margin: 0; min-height: 46vh; background: #1a0810; }
+  .shero__media { position: relative; margin: 0; min-height: 46vh; background: #0b0a0a; }
   .shero__media :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-  .shero__fade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(42, 10, 17, 0.85) 0%, rgba(42, 10, 17, 0) 32%); }
+  .shero__fade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 14, 14, 0.85) 0%, rgba(15, 14, 14, 0) 32%); }
 
   /* ── THE CRAFT ── */
   .craft { background: var(--cream); }
@@ -286,12 +286,12 @@ const medallions = medallionBase.map((m, i) => ({ ...m, desc: t.medDesc[i], alt:
     aspect-ratio: 3 / 4;
     border-radius: var(--radius-card);
     overflow: hidden;
-    border: 1px solid rgba(58, 46, 34, 0.1);
-    box-shadow: 0 26px 60px -32px rgba(42, 10, 17, 0.42);
+    border: 1px solid rgba(20, 18, 18, 0.1);
+    box-shadow: none;
   }
   .craft__frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms var(--ease-reveal); }
   .craft__media:hover .craft__frame :global(img) { transform: scale(1.05); }
-  .craft__cap { margin-top: 18px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-mid); }
+  .craft__cap { margin-top: 18px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--brass-mid); }
   .craft__title {
     font-family: var(--font-display);
     font-weight: 500;
@@ -305,31 +305,31 @@ const medallions = medallionBase.map((m, i) => ({ ...m, desc: t.medDesc[i], alt:
   }
   .craft__body { font-family: var(--font-body); font-size: 17px; line-height: 1.8; color: var(--ink-soft); max-width: 54ch; margin: 30px 0 0; }
   .craft__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .btn--ghost-ink { color: var(--wine-900); border-color: rgba(62, 15, 24, 0.3); }
-  .btn--ghost-ink:hover { background: rgba(62, 15, 24, 0.06); border-color: rgba(62, 15, 24, 0.6); }
+  .btn--ghost-ink { color: var(--wine-900); border-color: rgba(20, 18, 18, 0.3); }
+  .btn--ghost-ink:hover { background: rgba(20, 18, 18, 0.06); border-color: rgba(20, 18, 18, 0.6); }
 
   /* ── RECOGNITION ── */
   .srec { position: relative; overflow: hidden; background: var(--credential-bg); color: var(--cream-body); }
   .srec__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; opacity: 0.12; z-index: 0; }
-  .srec__scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(42, 10, 17, 0.94) 0%, rgba(42, 10, 17, 0.82) 60%, rgba(42, 10, 17, 0.96) 100%); }
+  .srec__scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(15, 14, 14, 0.94) 0%, rgba(15, 14, 14, 0.82) 60%, rgba(15, 14, 14, 0.96) 100%); }
   .srec__inner { position: relative; z-index: 2; }
   .srec__head { margin-bottom: clamp(48px, 7vw, 80px); max-width: 56ch; }
   .srec__head .eyebrow { color: var(--gold); margin-bottom: 26px; }
-  .srec__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.08; letter-spacing: -0.02em; color: #f8f1e2; margin: 0; }
+  .srec__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.08; letter-spacing: -0.02em; color: #f3f0ea; margin: 0; }
   .srec__list { list-style: none; margin: 0; padding: 0; max-width: 920px; }
-  .srec__row { display: grid; grid-template-columns: 110px 1fr; gap: 28px; padding: 28px 0; border-top: 1px solid rgba(201, 168, 106, 0.22); }
-  .srec__row:last-child { border-bottom: 1px solid rgba(201, 168, 106, 0.22); }
+  .srec__row { display: grid; grid-template-columns: 110px 1fr; gap: 28px; padding: 28px 0; border-top: 1px solid rgba(243, 240, 234, 0.22); }
+  .srec__row:last-child { border-bottom: 1px solid rgba(243, 240, 234, 0.22); }
   .srec__year { font-family: var(--font-mono); font-weight: 300; font-size: 14px; letter-spacing: 0.08em; color: var(--gold); padding-top: 5px; }
   .srec__detail { display: flex; flex-direction: column; gap: 12px; }
-  .srec__dist { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 2.4vw, 27px); line-height: 1.16; letter-spacing: -0.01em; color: #f8f1e2; }
-  .srec__src { font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #b89a6a; }
-  .srec__affil { margin-top: clamp(56px, 8vw, 88px); padding-top: clamp(36px, 5vw, 52px); border-top: 1px solid rgba(201, 168, 106, 0.22); }
+  .srec__dist { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 2.4vw, 27px); line-height: 1.16; letter-spacing: -0.01em; color: #f3f0ea; }
+  .srec__src { font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #8f897f; }
+  .srec__affil { margin-top: clamp(56px, 8vw, 88px); padding-top: clamp(36px, 5vw, 52px); border-top: 1px solid rgba(243, 240, 234, 0.22); }
   .srec__affil-label { color: var(--gold); margin-bottom: 30px; }
   .srec__creds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 40px); }
   .cred { display: flex; flex-direction: column; align-items: center; width: 100%; }
-  .medallion { width: 100%; max-width: 148px; aspect-ratio: 1 / 1; display: grid; place-items: center; border-radius: 999px; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.55); transition: transform 300ms var(--ease-reveal), box-shadow 300ms var(--ease-reveal); }
+  .medallion { width: 100%; max-width: 148px; aspect-ratio: 1 / 1; display: grid; place-items: center; border-radius: 0; box-shadow: none; transition: transform 300ms var(--ease-reveal), box-shadow 300ms var(--ease-reveal); }
   .medallion :global(img) { width: 100%; height: 100%; object-fit: contain; }
-  a.medallion:hover, a.medallion:focus-visible { transform: translateY(-6px); box-shadow: 0 22px 48px -16px rgba(184, 145, 91, 0.6); }
+  a.medallion:hover, a.medallion:focus-visible { transform: translateY(-6px); box-shadow: none; }
   a.medallion:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
   .cred__desc {
     margin-top: 14px;
@@ -347,8 +347,8 @@ const medallions = medallionBase.map((m, i) => ({ ...m, desc: t.medDesc[i], alt:
   .sinvite__inner { max-width: 760px; margin-inline: auto; text-align: center; }
   .sinvite__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 0; text-wrap: balance; }
   .sinvite__cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 40px; }
-  .btn--ghost-ink { color: var(--wine-900); border-color: rgba(62, 15, 24, 0.3); }
-  .btn--ghost-ink:hover { background: rgba(62, 15, 24, 0.06); border-color: rgba(62, 15, 24, 0.6); }
+  .btn--ghost-ink { color: var(--wine-900); border-color: rgba(20, 18, 18, 0.3); }
+  .btn--ghost-ink:hover { background: rgba(20, 18, 18, 0.06); border-color: rgba(20, 18, 18, 0.6); }
 
   /* reveals */
   [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 900ms var(--ease-reveal), transform 900ms var(--ease-reveal); }
@@ -357,7 +357,7 @@ const medallions = medallionBase.map((m, i) => ({ ...m, desc: t.medDesc[i], alt:
   @media (max-width: 860px) {
     .shero { grid-template-columns: 1fr; }
     .shero__media { order: -1; min-height: 52vh; }
-    .shero__fade { background: linear-gradient(180deg, rgba(42, 10, 17, 0.4) 0%, rgba(42, 10, 17, 0) 40%); }
+    .shero__fade { background: linear-gradient(180deg, rgba(15, 14, 14, 0.4) 0%, rgba(15, 14, 14, 0) 40%); }
     .craft__inner { grid-template-columns: 1fr; }
     .craft__media { max-width: 420px; }
     .srec__row { grid-template-columns: 84px 1fr; gap: 16px; }

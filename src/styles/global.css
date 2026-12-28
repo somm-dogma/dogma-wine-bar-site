@@ -1,7 +1,10 @@
 /* ============================================================
    Dogma Wine Bar — design system
-   Brand: deep burgundy + warm cream + Douro-gold accents,
-   elegant high-contrast serif display over a clean sans.
+   Direction "One line" (Dec 2026): black + paper, the logo's red
+   dot as the only colour, Libre Caslon (stand-in for a licensed
+   face) over Hanken Grotesk, black-and-white photography.
+   Legacy token NAMES are kept so every component still resolves;
+   their VALUES now carry the One line palette.
    ============================================================ */
 
 :root {
@@ -12,58 +15,62 @@
      ============================================================ */
 
   /* Oxblood / burgundy */
-  --wine-950: #2b0a11;   /* Darkest burgundy — deep panels */
-  --wine-900: #3e0f18;   /* Brand oxblood — theme color */
-  --wine-800: #571922;   /* Raised burgundy surface / primary button */
-  --wine-700: #73242f;   /* Hover / eyebrow-on-parchment */
+  --wine-950: #0b0a0a;   /* Darkest burgundy — deep panels */
+  --wine-900: #0f0e0e;   /* Brand oxblood — theme color */
+  --wine-800: #1c1a19;   /* Raised burgundy surface / primary button */
+  --wine-700: #2c2927;   /* Hover / eyebrow-on-parchment */
 
   /* Dark bands (full-bleed sections) */
-  --hero-base:     #1a0e0a;   /* hero base under photo */
+  --hero-base:     #0b0a0a;   /* hero base under photo */
   /* Matte silk black — header & footer. Warm near-black (the logo's own
      #231f20 family), never pure #000. Sheen = a soft top-lit gradient;
      matte = a near-invisible grain. */
-  --silk-900: #121011;
-  --silk-800: #1a1718;
-  --silk-sheen: linear-gradient(180deg, var(--silk-800) 0%, var(--silk-900) 100%);
-  --silk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --credential-bg: #2a0a11;   /* credential dark band */
-  --visit-bg:      #330b12;   /* visit / footer band */
+  --silk-900: #0f0e0e;
+  --silk-800: #151313;
+  --silk-sheen: linear-gradient(var(--silk-900), var(--silk-900));
+  --silk-grain: none;
+  --credential-bg: #0f0e0e;   /* credential dark band */
+  --visit-bg:      #141212;   /* visit / footer band */
 
   /* Parchment + paper surfaces */
-  --cream:          #f4ecda;   /* Page parchment */
-  --cream-50:       #f8f1e2;   /* Headline cream on dark */
-  --parchment-deep: #efe5ce;   /* Deeper parchment band (Moments) */
-  --paper:          #fffdf8;   /* Off-white editorial card */
+  --cream:          #f3f0ea;   /* Page parchment */
+  --cream-50:       #f3f0ea;   /* Headline cream on dark */
+  --parchment-deep: #e8e3d9;   /* Deeper parchment band (Moments) */
+  --paper:          #faf8f4;   /* Off-white editorial card */
 
   /* Ink — text on parchment */
-  --ink:       #1a130d;   /* Headlines on parchment */
-  --ink-soft:  #4a3d2e;   /* Body on parchment */
-  --ink-muted: #6b5b45;   /* Tertiary on parchment */
+  --ink:       #141212;   /* Headlines on parchment */
+  --ink-soft:  #3f3a35;   /* Body on parchment */
+  --ink-muted: #6a635a;   /* Tertiary on parchment */
 
   /* Cream — text on dark */
-  --cream-body:  #e4d8c4;   /* body cream on dark */
-  --cream-soft:  #d8cdb7;   /* secondary cream on dark */
-  --cream-muted: #9d927a;   /* muted on dark — AA-safe (5.7:1 on visit-bg) */
+  --cream-body:  #d9d4cb;   /* body cream on dark */
+  --cream-soft:  #b9b3a8;   /* secondary cream on dark */
+  --cream-muted: #8f897f;   /* muted on dark — AA-safe (5.7:1 on visit-bg) */
 
   /* Port red accents */
-  --port:       #8b2a3a;   /* signature port red */
-  --port-deep:  #7e2230;   /* years, accents */
-  --port-hover: #9a2e3d;   /* link hover */
+  --port:       #141212;   /* signature port red */
+  --port-deep:  #141212;   /* years, accents */
+  --port-hover: #000000;   /* link hover */
 
   /* Brass / candlelight gold */
-  --brass:     #b8915b;   /* brass rules / accents (on dark) */
-  --brass-mid: #7a5d23;   /* overlines on parchment — AA-safe (5.2:1 on cream) */
-  --gold:      #c9a86a;   /* accent gold (AA on burgundy only) */
-  --gold-300:  #ddc38f;   /* lighter gold for text on burgundy */
+  --brass:     #8f897f;   /* brass rules / accents (on dark) */
+  --brass-mid: #6a635a;   /* overlines on parchment — AA-safe (5.2:1 on cream) */
+  --gold:      #d9d4cb;   /* accent gold (AA on burgundy only) */
+  --gold-300:  #f3f0ea;   /* lighter gold for text on burgundy */
 
   /* Hairlines */
-  --line:      rgba(40, 25, 18, 0.14);    /* on parchment */
-  --line-dark: rgba(184, 145, 91, 0.22);  /* on dark */
+  --line:      rgba(20, 18, 18, 0.16);    /* on parchment */
+  --line-dark: rgba(243, 240, 234, 0.16);
+
+  /* One line: the logo's red dot — the only colour. Once per screen. */
+  --red: #e3262b;  /* on dark */
 
   /* Type */
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Libre Caslon Display", Georgia, "Times New Roman", serif;
+  --font-text: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Libre Caslon Text", Georgia, serif; /* prices & years: old-style figures */
 
   /* Scale */
   --step--1: clamp(0.83rem, 0.78rem + 0.2vw, 0.95rem);
@@ -78,16 +85,16 @@
   --container-wide: 1320px;   /* Home cinematic scroll */
   --container-gallery: 1440px; /* Moments masonry */
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --radius: 14px;
-  --radius-tile: 14px;        /* gallery tiles */
-  --radius-card: 16px;        /* cards & images (Home) */
+  --radius: 0px;
+  --radius-tile: 0px;        /* gallery tiles */
+  --radius-card: 0px;        /* cards & images (Home) */
   --header-h: 80px;
 
   /* Elevation scale — layered, brand-tinted shadows (wine-950 base) */
-  --shadow-sm: 0 1px 2px rgba(43, 10, 17, 0.08), 0 2px 6px -2px rgba(43, 10, 17, 0.1);
-  --shadow-md: 0 4px 10px -4px rgba(43, 10, 17, 0.16), 0 12px 24px -10px rgba(43, 10, 17, 0.2);
-  --shadow-lg: 0 8px 20px -8px rgba(43, 10, 17, 0.22), 0 24px 48px -18px rgba(43, 10, 17, 0.28);
-  --shadow-xl: 0 16px 40px -12px rgba(43, 10, 17, 0.3), 0 40px 72px -24px rgba(43, 10, 17, 0.38);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
   /* Legacy alias */
   --shadow: var(--shadow-lg);
 
@@ -110,7 +117,9 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
-  font-family: var(--font-body);
+  font-family: var(--font-text);
+  font-synthesis: none;
+  font-variant-numeric: oldstyle-nums;
   font-size: var(--step-0);
   line-height: 1.65;
   color: var(--ink);
@@ -127,14 +136,14 @@ ul { list-style: none; padding: 0; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.04;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.005em;
 }
 
-::selection { background: var(--gold); color: var(--wine-950); }
+::selection { background: var(--ink); color: var(--paper); }
 
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
 /* Skip link — first tab stop for keyboard / screen-reader users */
 .skip-link {
@@ -149,7 +158,7 @@ h1, h2, h3, h4 {
   font-size: var(--step--1);
   font-weight: 600;
   padding: 0.7em 1.2em;
-  border-radius: 0 0 999px 999px;
+  border-radius: 0;
   transition: transform var(--dur-fast) var(--ease-out);
 }
 .skip-link:focus-visible { transform: translate(-50%, 0); }
@@ -162,72 +171,61 @@ h1, h2, h3, h4 {
 .eyebrow {
   font-family: var(--font-body);
   font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold); /* AA on burgundy (7.4:1) */
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cream-muted);
 }
 /* Eyebrow on light/cream surfaces — AA-safe brass (matches Home overlines) */
-.eyebrow--ink { color: var(--brass-mid); } /* AA on cream (5.2:1) */
+.eyebrow--ink { color: var(--ink-muted); }
 
 .lead { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); }
 
-/* ---- Buttons ---- */
+/* ---- Buttons — square, sentence case; the primary carries the red dot ---- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5em;
-  padding: 0.95em 1.8em;
-  border-radius: 999px;
+  gap: 0.7em;
+  min-height: 48px;
+  padding: 0.85em 1.6em;
+  border-radius: 0;
   border: 1px solid transparent;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: var(--step--1);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
 }
-.btn:hover { transform: translateY(-2px); }
-.btn--primary { background: var(--wine-800); color: var(--cream-50); }
-.btn--primary:hover { background: var(--wine-700); }
-.btn--cream { background: var(--cream-50); color: var(--wine-800); }
-.btn--cream:hover { background: var(--paper); }
+.btn--primary { background: var(--ink); color: var(--paper); }
+.btn--primary:hover { background: #000; }
+.btn--cream { background: var(--paper); color: var(--ink); }
+.btn--cream:hover { background: #fff; }
+.btn--primary::after,
+.btn--cream::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; }
 .btn--ghost { background: transparent; border-color: currentColor; }
-.btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
-/* Outline button on cream/parchment — no dedicated charcoal token, so the
-   border is a translucent burgundy tint (also used by .btn--ghost-ink alone). */
-.btn--ghost-ink { color: var(--wine-900); border-color: rgba(62, 15, 24, 0.3); }
-.btn--ghost-ink:hover { background: rgba(62, 15, 24, 0.06); border-color: rgba(62, 15, 24, 0.6); }
+.btn--ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.btn--ghost-ink { color: var(--ink); border-color: rgba(20, 18, 18, 0.35); }
+.btn--ghost-ink:hover { background: rgba(20, 18, 18, 0.05); border-color: var(--ink); }
+
+/* The red dot — Dogma's full stop. Use once per screen. */
+.dot { display: inline-block; width: 0.18em; height: 0.18em; border-radius: 50%; background: var(--red); margin-left: 0.04em; }
+
+/* Photography: one treatment, black and white. Seals, logos and
+   certificates keep their colour. */
+main img { filter: grayscale(1) contrast(1.04); }
+main img[src*="mop-badge"], main img[src*="logo"], main img[src*="ASI"],
+main img[src*="badge"], main img[src*="seal"], main .keep-color img, main img.keep-color { filter: none; }
 
 /* ============================================================
    Scroll-reveal — fade + rise as elements enter the viewport.
    JS adds .is-visible via IntersectionObserver. Stagger via
    inline --reveal-delay. Fully disabled under reduced-motion.
    ============================================================ */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity var(--dur-slow) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-[data-reveal="scale"] {
-  transform: translateY(28px) scale(0.96);
-}
-[data-reveal="left"] {
-  transform: translateX(-32px);
-}
-[data-reveal="right"] {
-  transform: translateX(32px);
-}
+/* One line: nothing fades in. Content is simply there. */
+html [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 
 /* Figure with image-zoom on hover — editorial polish */
 .media {
@@ -243,7 +241,7 @@ h1, h2, h3, h4 {
   transition: transform var(--dur-slow) var(--ease-out);
   will-change: transform;
 }
-.media:hover img { transform: scale(1.05); }
+.media:hover img { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -254,6 +252,14 @@ h1, h2, h3, h4 {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  [data-reveal] { opacity: 1; transform: none; }
+  html [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
   .media:hover img { transform: none; }
 }
+
+/* One line: no shadows anywhere — focus and "selected" are drawn as
+   crisp outlines instead (these replaced former box-shadow rings). */
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--red); outline-offset: 0; }
+.cat-card[aria-checked="true"],
+.xm-tier input:checked + .xm-tier__body { outline: 2px solid var(--ink); outline-offset: -2px; }
+.xm-tier input:focus-visible + .xm-tier__body { outline: 2px solid var(--red); outline-offset: 2px; }

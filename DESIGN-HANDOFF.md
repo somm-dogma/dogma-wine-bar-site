@@ -1,5 +1,29 @@
 # Dogma Wine Bar — Design System Handoff (for Claude Design)
 
+> **Direction change — "One line" (December 2026), approved by Vasilii.**
+> This section overrides every colour, type and component rule below; the
+> constraints in §1 (booking flow, fixed tastings/prices, deep links) still hold.
+>
+> - **Palette:** black `#0f0e0e` / paper `#faf8f4` / warm paper `#f3f0ea`, neutral greys,
+>   and **one colour only: the logo's red dot `--red: #e3262b`** — on the primary
+>   button, the end of a key headline, the end of the drawn line. Once per screen.
+>   No gold, no burgundy. Red/green remain only as form error/success states.
+> - **Type:** display `Libre Caslon Display` (stand-in until a licensed face is
+>   chosen), text `Libre Caslon Text` with old-style figures, UI/labels `Hanken Grotesk`.
+>   Sentence case everywhere: no spaced-out capitals, no uppercase eyebrows.
+> - **Shape:** square corners (`--radius*` = 0), no shadows. Focus and "selected"
+>   states are drawn as 2px outlines (red for focus).
+> - **Photography:** black and white sitewide (`main img` grayscale in `global.css`);
+>   only the Master of Port seal and the logo keep their colour.
+> - **Motion:** nothing fades in on scroll. The only animation is the drawn line
+>   (`src/components/Line.astro`) on the Home hero, reduced-motion safe.
+> - **Motif:** `Line.astro` — one continuous pen line with loops, ending in the red dot.
+>   Home hero (`variant="hero" draw`) and every footer (`variant="rule"`).
+> - Legacy token **names** (`--wine-900`, `--gold`, `--cream`…) are kept so components
+>   resolve; their **values** now carry this palette. New work should use the meaning
+>   (black / paper / ink / greys / red), not the old names' connotation.
+
+
 **Read this first.** Dogma is **not a greenfield design**. The site is already built
 (Astro) with a mature, locked design system. Your job is to **design new pages *inside*
 this system**, not to invent a new one. Anything you produce that uses these exact tokens

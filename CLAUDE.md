@@ -107,13 +107,15 @@ categories are listed — don't add a service/nav entry without a real destinati
 
 ### Design system
 
-Locked design tokens (colors, type scale, spacing, components) are documented in `DESIGN-HANDOFF.md` and
-implemented as CSS custom properties in `src/styles/global.css`. Key facts: deep burgundy (`--wine-900`) +
-cream (`--cream`) + restrained gold (`--gold`) palette; gold passes AA contrast **only on burgundy**, never
-on cream (use `.eyebrow--ink` there); Playfair Display for headings, Inter for body, JetBrains Mono for
-prices/numerals; all spacing/type is fluid via `clamp()`, no fixed-px layouts. New pages/components should
-reuse existing tokens and components (buttons, eyebrow, medallions, footer) rather than inventing new
-styles — see `DESIGN-HANDOFF.md` §1–3 before designing anything new.
+Design direction **"One line"** (Dec 2026, see the top of `DESIGN-HANDOFF.md`) is implemented as CSS
+custom properties in `src/styles/global.css`. Key facts: black + paper, the logo's red dot (`--red`) as the
+only colour (once per screen: primary button, end of a key headline, end of the drawn line); Libre Caslon
+Display/Text (stand-in for a licensed face) + Hanken Grotesk for UI; sentence case, square corners, no
+shadows, no scroll fade-ins; photography black and white sitewide (only the Master of Port seal and the logo
+keep colour); the motif is `src/components/Line.astro` (Home hero + every footer). Legacy token names
+(`--wine-900`, `--gold`, `--cream`…) are kept but now hold this palette — never reintroduce gold/burgundy
+values. All spacing/type stays fluid via `clamp()`. New pages/components reuse these tokens and components
+(buttons, `.dot`, `Line`, footer) rather than inventing new styles.
 
 `src/layouts/Base.astro` is the single page shell: fonts, global CSS, SEO meta + JSON-LD (`LocalBusiness`
 schema), Header/Footer/CookieConsent. Props (`headerSolid`, `bareFooter`, `noindex`) control per-page
@@ -164,6 +166,6 @@ and `src/pages/pt/<slug>.astro` are 3-line wrappers. Language is derived from th
 - Portuguese = **European PT strictly** (Coimbra register). Never PT-BR.
 - SEO discipline: keep/extend JSON-LD schema, meta tags, and internal links on every page change.
 - **Never break existing 301/410 fixes** (see `netlify.toml` redirects and `HANDOFF-seo-indexacao.md`).
-- Dark editorial design stays intact — no redesigns outside the locked tokens.
+- The "One line" design stays intact — no redesigns outside its tokens without Vasilii's say-so.
 - Owner context (priorities, compliance, societário) lives in the vault at `~/dogma-brain` — read
   `~/dogma-brain/profile.md` when business context matters.
