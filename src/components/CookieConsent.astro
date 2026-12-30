@@ -70,8 +70,11 @@ const c = ui[lang].cookie;
   .cc__btn--decline { background: transparent; color: var(--cream-body); border: 1px solid var(--line-dark); }
   .cc__btn--decline:hover { background: rgba(247, 240, 225, 0.1); border-color: var(--brass); }
   @media (max-width: 600px) {
-    .cc__actions { width: 100%; }
-    .cc__btn { flex: 1; }
+    /* Compact, so it never sits on top of the page's main button. */
+    .cc__inner { padding-block: 0.7rem calc(0.7rem + env(safe-area-inset-bottom)); gap: 0.55rem; }
+    .cc__text { font-size: 0.8rem; line-height: 1.42; }
+    .cc__actions { width: 100%; gap: 10px; }
+    .cc__btn { flex: 1; padding-block: 0.5em; }
   }
   @media (prefers-reduced-motion: reduce) { .cc { animation: none; } }
 </style>
