@@ -59,6 +59,7 @@
   /* Hairlines */
   --line:      rgba(40, 25, 18, 0.14);    /* on parchment */
   --line-dark: rgba(184, 145, 91, 0.22);  /* on dark */
+  --line-field: rgba(40, 25, 18, 0.58);   /* form fields & chips: 3:1 or better on paper */
 
   /* Type */
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -219,6 +220,9 @@ h1, h2, h3, h4 {
   opacity: 1;
   transform: none;
 }
+/* No script, or a script that failed: never leave content invisible.
+   Base.astro sets .js on <html> and takes it off again after 4 s. */
+html:not(.js) [data-reveal] { opacity: 1 !important; transform: none !important; }
 [data-reveal="scale"] {
   transform: translateY(28px) scale(0.96);
 }

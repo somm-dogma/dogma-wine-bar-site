@@ -3,7 +3,8 @@ import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { menuSections } from "../data/menu";
 import { menuPt, translateNote } from "../i18n/menu-pt";
-import { langFromPath } from "../i18n/routes";
+import { langFromPath, r } from "../i18n/routes";
+import { MENU_TASTINGS_ID, MENU_TASTINGS_UNTIL, menuTastingsOver } from "../data/menu-tastings";
 
 const lang = langFromPath(Astro.url.pathname);
 const T = {
@@ -15,6 +16,17 @@ const T = {
     heading: "Our menu",
     sub: "Tastings, food, and a cellar that lets the terroir speak. Choose a section below.",
     tablist: "Menu sections",
+    walkIn: "These flights are served at the bar, without booking. For a tasting guided by the sommelier,",
+    walkInLink: "reserve online",
+    // Shown from MENU_TASTINGS_UNTIL, once the flights leave the menu.
+    after: {
+      title: "Wine List & Food Menu",
+      description:
+        "Dogma's menu in Porto: wines by the glass and bottle, Port by a Master of Port and petiscos to share. Prices with VAT.",
+      sub: "Food, wines by the glass, and a cellar that lets the terroir speak. Choose a section below.",
+      note: "Looking for a tasting? They are guided by the sommelier and booked in advance.",
+      link: "See the tastings",
+    },
   },
   pt: {
     title: "Carta de Vinhos, Provas e Petiscos",
@@ -24,15 +36,31 @@ const T = {
     heading: "A nossa carta",
     sub: "Provas, petiscos e uma garrafeira que deixa o terroir falar. Escolha uma secção.",
     tablist: "Secções da carta",
+    walkIn: "Estas provas são servidas ao balcão, sem reserva. Para uma prova conduzida pelo escanção,",
+    walkInLink: "reserve online",
+    after: {
+      title: "Carta de Vinhos e Petiscos",
+      description:
+        "A carta do Dogma, no Porto: vinhos a copo e à garrafa, vinho do Porto escolhido por um Master of Port e petiscos para partilhar. Preços com IVA.",
+      sub: "Petiscos, vinhos a copo e uma garrafeira que deixa o terroir falar. Escolha uma secção.",
+      note: "Procura uma prova? São conduzidas pelo escanção e reservadas com antecedência.",
+      link: "Ver as provas",
+    },
   },
 };
 const t = T[lang];
+const over = menuTastingsOver();
+const head = over ? t.after : t;
 
 // The menu is bilingual by nature (dish lines already carry EN · PT). In
 // Portuguese the PT heading leads and the EN one becomes the italic echo;
 // tab labels, intros and footnotes come from the PT overlay. Groups/items
 // are shared, so the weekly Numbers sync keeps both languages current.
-const sections = menuSections.map((s) => {
+// Past the end date (or once the sync empties a section) the tab is not built at all.
+const liveSections = menuSections.filter(
+  (s) => s.groups.some((g) => g.items.length > 0) && !(over && s.id === MENU_TASTINGS_ID),
+);
+const sections = liveSections.map((s) => {
   if (lang === "en") return s;
   const o = menuPt[s.id] ?? {};
   return {
@@ -51,11 +79,22 @@ const sections = menuSections.map((s) => {
 });
 ---
 
-<Base title={t.title} description={t.description} headerSolid={true}>
-  <PageHeader eyebrow={t.eyebrow} title={t.heading} subtitle={t.sub} />
+<Base title={head.title} description={head.description} headerSolid={true}>
+  <PageHeader eyebrow={t.eyebrow} title={t.heading} subtitle={head.sub} />
 
   <section class="section">
     <div class="container">
+      <p
+        class="menu-book"
+        id="menu-book"
+        hidden={!over}
+        data-until={MENU_TASTINGS_UNTIL}
+        data-section={MENU_TASTINGS_ID}
+        data-after={JSON.stringify({ title: t.after.title, description: t.after.description, sub: t.after.sub })}
+      >
+        {t.after.note} <a href={r(lang, "tastings")}>{t.after.link}</a>
+      </p>
+
       <div class="menu-tabs" role="tablist" aria-label={t.tablist}>
         {sections.map((s, i) => (
           <button
@@ -87,6 +126,9 @@ const sections = menuSections.map((s) => {
                 {s.titlePt && <span class="menu-sec__pt" lang={lang === "pt" ? "en" : "pt-PT"}>{s.titlePt}</span>}
               </h2>
               {s.intro && <p class="menu-sec__intro">{s.intro}</p>}
+              {s.id === MENU_TASTINGS_ID && (
+                <p class="menu-sec__walkin">{t.walkIn} <a href={r(lang, "tastings")}>{t.walkInLink}</a>.</p>
+              )}
             </header>
 
             {s.groups.map((g) => (
@@ -158,8 +200,25 @@ const sections = menuSections.map((s) => {
     border-color: var(--wine-800);
   }
 
+  .menu-tab[hidden], .menu-book[hidden] { display: none; }
+  .menu-book {
+    margin-bottom: 1.6rem;
+    color: var(--ink-soft);
+    font-size: var(--step-0);
+    line-height: 1.55;
+  }
+  .menu-book a, .menu-sec__walkin a {
+    color: var(--wine-800);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   /* ---------- Panel ---------- */
   .menu-panel[hidden] { display: none; }
+  /* Tabs need JavaScript; without it every section is simply shown in order. */
+  :global(html:not(.js)) .menu-panel[hidden] { display: block; margin-top: 4rem; }
+  :global(html:not(.js)) .menu-tabs { display: none; }
   .menu-panel {
     max-width: 760px;
     margin-inline: auto;
@@ -188,6 +247,14 @@ const sections = menuSections.map((s) => {
     margin-inline: auto;
     color: var(--ink-soft);
     font-size: var(--step-0);
+    line-height: 1.55;
+  }
+
+  .menu-sec__walkin {
+    margin: 0.9rem auto 0;
+    max-width: 52ch;
+    color: var(--ink-soft);
+    font-size: var(--step--1);
     line-height: 1.55;
   }
 
@@ -291,6 +358,28 @@ const sections = menuSections.map((s) => {
 </style>
 
 <script>
+  // The walk-in flights leave the menu on a date. If the page was built before it,
+  // take them out here, before the tabs are wired.
+  const book = document.getElementById("menu-book");
+  if (book?.hidden && Date.now() >= Date.parse(book.dataset.until || "")) {
+    const id = book.dataset.section;
+    const after: { title: string; description: string; sub: string } = JSON.parse(book.dataset.after || "{}");
+    document.getElementById(`tab-${id}`)?.remove();
+    document.getElementById(`panel-${id}`)?.remove();
+    book.hidden = false;
+    document.title = document.title.replace(/^.*(?= [|·—–-] [^|·—–-]*$)/, after.title);
+    document.querySelector('meta[name="description"]')?.setAttribute("content", after.description);
+    const sub = document.querySelector(".page-header__sub");
+    if (sub) sub.textContent = after.sub;
+    const first = document.querySelector<HTMLButtonElement>(".menu-tab");
+    const firstPanel = document.querySelector<HTMLElement>(".menu-panel");
+    if (first && firstPanel) {
+      first.setAttribute("aria-selected", "true");
+      first.tabIndex = 0;
+      firstPanel.hidden = false;
+    }
+  }
+
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".menu-tab"));
   const panels = Array.from(document.querySelectorAll<HTMLElement>(".menu-panel"));
 

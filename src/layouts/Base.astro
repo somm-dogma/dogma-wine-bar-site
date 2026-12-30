@@ -119,6 +119,15 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* .js lets scroll-reveal hide content. If no page script has run by 4 s, drop it so nothing stays invisible. */}
+    <script is:inline>
+      (function (c) {
+        c.add("js");
+        setTimeout(function () {
+          if (document.querySelector("[data-reveal]:not(.is-visible)")) c.remove("js");
+        }, 4000);
+      })(document.documentElement.classList);
+    </script>
     <meta name="description" content={pageDesc} />
     <link rel="canonical" href={canonical} />
     {alternates && (

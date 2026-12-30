@@ -14,7 +14,7 @@
 export const menuPt: Record<string, { label?: string; intro?: string }> = {
   tastings: {
     label: "Provas",
-    intro: "Provas guiadas para viajar por Portugal — e pelo vinho do Porto — um copo de cada vez.",
+    intro: "Provas para viajar por Portugal, e pelo vinho do Porto, um copo de cada vez.",
   },
   food: {
     label: "Petiscos",

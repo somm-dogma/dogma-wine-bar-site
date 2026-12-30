@@ -60,7 +60,7 @@ export const menuSections: MenuSection[] = [
     title: "Tastings",
     titlePt: "provas",
     intro:
-      "Guided flights to travel across Portugal — and into Port — one glass at a time.",
+      "Flights to travel across Portugal, and into Port, one glass at a time.",
     groups: [
       {
         title: "Wine flights",

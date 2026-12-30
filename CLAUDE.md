@@ -142,6 +142,9 @@ and `src/pages/pt/<slug>.astro` are 3-line wrappers. Language is derived from th
 - Menu: `menu.ts` is shared and stays sync-owned; the PT page swaps headings to `titlePt` and takes tab
   labels/intros/footnotes from `src/i18n/menu-pt.ts`. A new footnote from the sync shows in English on
   `/pt/carta/` until its translation is added to `notesPt`.
+- Menu flights ≠ bookable tastings: the flights on the menu are walk-in, `tastings.ts` is booked online.
+  The flights end on 1 March 2027: `src/data/menu-tastings.ts` removes the tab from that date (build AND
+  browser), swaps the page title/description and shows a link to the bookable tastings.
 - Client scripts read their strings from a `data-i18n` JSON attribute (booking, cases, contact form).
   Checkout requests send `lang`; `netlify/lib/lang.mjs` whitelists it and picks the Stripe locale and
   the PT/EN return URLs (keep its paths in sync with `routes.ts`).

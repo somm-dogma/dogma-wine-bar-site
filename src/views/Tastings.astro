@@ -471,7 +471,7 @@ const faqSchema = {
   .field input,
   .field select {
     padding: 0.8rem 0.9rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-field);
     border-radius: 8px;
     font-family: inherit;
     font-size: var(--step-0);
@@ -481,9 +481,7 @@ const faqSchema = {
   }
   .field input:focus,
   .field select:focus {
-    outline: none;
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.18);
+    outline: 2px solid var(--wine-800); outline-offset: 1px; border-color: var(--wine-800);
   }
 
   .booking__upgrade { margin: 1rem 0 0; }
