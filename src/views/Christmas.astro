@@ -9,6 +9,7 @@ import PageHeader from "../components/PageHeader.astro";
 import { site } from "../data/site";
 import {
   CHRISTMAS, CHRISTMAS_POLICY, CHRISTMAS_MENU, CHRISTMAS_TIER_COPY, CHRISTMAS_CONTACT,
+  CHRISTMAS_SEASON, isChristmasOver,
 } from "../data/christmas";
 import { langFromPath, r, HTML_LANG } from "../i18n/routes";
 import { euro } from "../i18n/ui";
@@ -40,7 +41,7 @@ const T = {
   en: {
     title: "Christmas Group Dinner in Porto",
     description: "Christmas set menu for groups of 6 to 18 at Dogma Wine Bar in Porto: Portuguese petiscos, bacalhau and wines chosen by a sommelier. Book online.",
-    eyebrow: "Christmas 2026",
+    eyebrow: `Christmas ${CHRISTMAS_SEASON}`,
     h1: "Christmas Dinner at Dogma",
     lead: "A group menu for companies, families and friends. Portuguese petiscos, roast bacalhau and wines chosen by the sommelier — for groups of 6 to 18.",
     menuOver: "The menu", menuTitle: "One menu, shared at the table.",
@@ -89,7 +90,7 @@ const T = {
   pt: {
     title: "Jantar de Natal para grupos no Porto",
     description: "Menu de Natal para grupos de 6 a 18 pessoas no Dogma Wine Bar, no Porto: petiscos portugueses, bacalhau e vinhos escolhidos por um sommelier. Reserve online.",
-    eyebrow: "Natal 2026",
+    eyebrow: `Natal ${CHRISTMAS_SEASON}`,
     h1: "Jantar de Natal no Dogma",
     lead: "Um menu de grupo para empresas, famílias e amigos. Petiscos portugueses, bacalhau assado e vinhos escolhidos pelo sommelier — para grupos de 6 a 18 pessoas.",
     menuOver: "O menu", menuTitle: "Um menu, partilhado à mesa.",
@@ -179,7 +180,9 @@ const menuSchema = {
 };
 ---
 
-<Base title={t.title} description={t.description} headerSolid>
+<!-- Off-season: noindex at build time; netlify/edge-functions/christmas-noindex.ts
+     sends X-Robots-Tag from visibleUntil even before the next rebuild. -->
+<Base title={t.title} description={t.description} headerSolid noindex={isChristmasOver()}>
   <PageHeader eyebrow={t.eyebrow} title={t.h1} subtitle={t.lead} />
 
   <!-- ───────────── Menu ───────────── -->

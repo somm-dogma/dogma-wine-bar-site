@@ -81,6 +81,10 @@ Different pattern on purpose: seats are **held in resOS before payment**, and co
 - `christmas-sweeper.mjs` (scheduled, 10 min) asks Stripe about every open hold and confirms or releases it.
 - `christmas-release.mjs`: guest cancelled on Stripe → expire session + release, so a retry isn't self-blocked.
 - Hero "Menu" button on Home shows "Jantar de Natal" until `CHRISTMAS.visibleUntil` (build + runtime check).
+- Off-season (from `visibleUntil`): the page stays online but is `noindex` and out of the sitemap (build time,
+  `isChristmasOver()`), and `netlify/edge-functions/christmas-noindex.ts` sends `X-Robots-Tag: noindex` per
+  request so it applies before any rebuild. **Next season:** update `serviceDates`, `visibleUntil`, tiers and
+  menu in `src/data/christmas.ts` (the eyebrow year follows `serviceDates.from`), then redeploy.
 - Stripe dashboard webhook must send `checkout.session.completed`, `.expired`, `.async_payment_succeeded`,
   `.async_payment_failed`. MB WAY only when env `STRIPE_CHRISTMAS_MBWAY=1`.
 

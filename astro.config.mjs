@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { alternatesOf } from './src/i18n/routes.ts';
+import { isChristmasOver } from './src/data/christmas.ts';
 
 const SITE = 'https://dogmawinebar.com';
 
@@ -18,6 +19,9 @@ export default defineConfig({
           "/booking-confirmed/", "/case-confirmed/", "/obrigado/", "/404/",
           "/pt/reserva-confirmada/", "/pt/encomenda-confirmada/", "/pt/mensagem-enviada/", "/pt/404/",
           "/christmas-dinner/thank-you/", "/pt/jantar-de-natal/obrigado/",
+          // Off-season the Christmas page stays online (keeps its URL history for
+          // next year) but leaves the sitemap; it is noindex too (see Christmas.astro).
+          ...(isChristmasOver() ? ["/christmas-dinner/", "/pt/jantar-de-natal/"] : []),
         ].includes(new URL(page).pathname),
       // hreflang pairs from the route map, so Google links each English
       // page to its Portuguese twin (translated slugs can't be inferred).

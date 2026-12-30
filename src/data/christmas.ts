@@ -40,6 +40,15 @@ export const CHRISTMAS = {
   recommendedTier: "topo" as TierId,
 } as const;
 
+/** Season over → page goes noindex + out of the sitemap, hero shows "Menu".
+ *  Checked at build (Astro, sitemap) and per request (edge function). */
+export function isChristmasOver(now = Date.now()): boolean {
+  return now >= Date.parse(CHRISTMAS.visibleUntil);
+}
+
+/** "2026" — the eyebrow year follows serviceDates, so next season only edits the config. */
+export const CHRISTMAS_SEASON = CHRISTMAS.serviceDates.from.slice(0, 4);
+
 export function getTier(id: unknown) {
   return CHRISTMAS.tiers.find((t) => t.id === id) ?? null;
 }
